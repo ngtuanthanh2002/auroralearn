@@ -85,6 +85,68 @@ export function LessonTheory({
     timers.current.push(window.setTimeout(() => setPlaying(-1), t * 1000 + 250));
   };
 
+  const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
+
+  /** Đổi bước; trên mobile cuộn bước vừa mở vào tầm mắt sau khi accordion co giãn xong. */
+  const goStep = (next: number) => {
+    onStep(next);
+    if (typeof window === "undefined" || window.innerWidth >= 768) return;
+    window.setTimeout(() => {
+      const el = stepRefs.current[next];
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      if (top < 80 || top > window.innerHeight * 0.55) {
+        el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      }
+    }, 480);
+  };
+
+  const renderFigure = (main: boolean) => (
+    <figure
+      className="rounded-[22px] border border-line bg-paper p-2.5"
+      data-testid={main ? "lesson-figure" : "lesson-figure-mobile"}
+      data-kind={current.figure.kind}
+    >
+      <div className="flex items-center justify-between gap-2 px-2 pb-2.5 pt-1">
+        <span className="hidden items-center gap-1.5 sm:flex" aria-hidden>
+          <span className="size-2.5 rounded-full bg-[#ff8a80]" />
+          <span className="size-2.5 rounded-full bg-[#ffd166]" />
+          <span className="size-2.5 rounded-full bg-mint" />
+        </span>
+        <span className="whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+          Minh họa · {step + 1}/{lesson.steps.length}
+        </span>
+        <button
+          type="button"
+          onClick={listen}
+          className={cn(
+            "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold transition",
+            playing >= 0 ? "bg-mint text-brand" : "bg-brand text-white hover:bg-brand-hover",
+          )}
+        >
+          {playing >= 0 ? <Pause className="size-3.5" aria-hidden /> : <Volume2 className="size-3.5" aria-hidden />}
+          {playing >= 0 ? "Dừng" : "Nghe thử"}
+        </button>
+      </div>
+      <div className="relative grid min-h-52 place-items-center overflow-hidden rounded-2xl border border-line/70 bg-white px-3 py-6 md:min-h-64 md:px-4 md:py-7">
+        <div aria-hidden className="bg-grid-light pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={`${lesson.id}-${step}`}
+            className="relative w-full"
+            initial={{ opacity: 0, y: 14, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -14, scale: 0.97 }}
+            transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
+          >
+            <FigureView figure={current.figure} playing={playing} />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+      <figcaption className="px-2 pb-2 pt-4 text-center text-[13px] font-semibold text-ink-muted">{current.figure.caption}</figcaption>
+    </figure>
+  );
+
   return (
     <section id="bai-hoc" aria-labelledby="ly-thuyet" className="relative mx-auto w-full max-w-7xl scroll-mt-24 px-5">
       <motion.div
@@ -161,19 +223,21 @@ export function LessonTheory({
 
         {/* Nội dung */}
         <div className="grid gap-10 px-5 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:gap-14 md:px-14 md:py-14">
-          <ol className="flex flex-col gap-4" aria-label="Các bước">
+          <ol className="flex flex-col gap-3 md:gap-4" aria-label="Các bước">
             {lesson.steps.map((s, i) => {
               const active = i === step;
               const passed = i < step;
               return (
-                <li key={`${lesson.id}-${i}`}>
-                  <button
-                    type="button"
-                    onClick={() => onStep(i)}
-                    aria-current={active ? "step" : undefined}
-                    aria-expanded={active}
+                <li
+                  key={`${lesson.id}-${i}`}
+                  ref={(el) => {
+                    stepRefs.current[i] = el;
+                  }}
+                  className="scroll-mt-24"
+                >
+                  <div
                     className={cn(
-                      "group relative flex w-full items-start gap-5 overflow-hidden rounded-2xl border px-5 py-5 text-left transition-all duration-500 md:px-6",
+                      "group relative overflow-hidden rounded-2xl border transition-all duration-500",
                       active
                         ? "border-mint bg-linear-to-br from-mint-soft via-white to-brand-soft/40 shadow-[0_18px_40px_-24px_rgba(13,148,136,0.7)]"
                         : "border-line bg-white hover:-translate-y-0.5 hover:border-line-strong hover:shadow-[0_12px_30px_-22px_rgba(17,22,52,0.5)]",
@@ -186,64 +250,74 @@ export function LessonTheory({
                         transition={{ type: "spring", stiffness: 380, damping: 32 }}
                       />
                     )}
-                    <span
-                      className={cn(
-                        "font-display grid size-9 shrink-0 place-items-center rounded-xl text-sm font-extrabold transition-colors duration-500",
-                        active ? "bg-mint text-brand" : passed ? "bg-brand text-white" : "bg-surface-2 text-ink",
-                      )}
+                    <button
+                      type="button"
+                      onClick={() => onStep(i)}
+                      aria-current={active ? "step" : undefined}
+                      aria-expanded={active}
+                      className="flex w-full items-center gap-4 px-4 py-4 text-left md:gap-5 md:px-6 md:py-5"
                     >
-                      {passed ? <Check className="size-4" strokeWidth={3} aria-hidden /> : String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="flex items-center justify-between gap-3">
-                        <span className="block text-[15px] font-bold text-ink md:text-base">
-                          <span className="text-ink-muted">Bước {i + 1}:</span> {s.title}
-                        </span>
-                        {!active && (
-                          <ArrowRight className="size-4 shrink-0 text-ink-muted opacity-0 transition-all group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden />
+                      <span
+                        className={cn(
+                          "font-display grid size-9 shrink-0 place-items-center rounded-xl text-sm font-extrabold transition-colors duration-500",
+                          active ? "bg-mint text-brand" : passed ? "bg-brand text-white" : "bg-surface-2 text-ink",
                         )}
+                      >
+                        {passed ? <Check className="size-4" strokeWidth={3} aria-hidden /> : String(i + 1).padStart(2, "0")}
                       </span>
-                      <AnimatePresence initial={false}>
-                        {active && (
-                          <motion.span
-                            className="block overflow-hidden"
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-                          >
-                            <span className="block pt-3 text-[15px] leading-[1.8] text-ink/80">{s.body}</span>
-                          </motion.span>
-                        )}
-                      </AnimatePresence>
-                    </span>
-                  </button>
+                      <span className="min-w-0 flex-1 text-[15px] font-bold leading-snug text-ink md:text-base">
+                        <span className="text-ink-muted">Bước {i + 1}:</span> {s.title}
+                      </span>
+                      {!active && (
+                        <ArrowRight
+                          className="size-4 shrink-0 text-ink-muted transition-all md:opacity-0 md:group-hover:translate-x-0.5 md:group-hover:opacity-100"
+                          aria-hidden
+                        />
+                      )}
+                    </button>
+                    <AnimatePresence initial={false}>
+                      {active && (
+                        <motion.div
+                          className="overflow-hidden"
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+                        >
+                          <p className="px-4 pb-5 text-[15px] leading-[1.8] text-ink/80 md:pb-6 md:pl-[5.25rem] md:pr-6">{s.body}</p>
+                          {/* Mobile: hình minh họa nằm ngay trong bước đang mở, khỏi phải cuộn tìm */}
+                          <div className="px-3 pb-3 md:hidden">{renderFigure(false)}</div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 </li>
               );
             })}
 
             {/* Điều hướng bước */}
-            <li className="mt-6 flex flex-wrap items-center gap-3">
+            <li className="mt-4 flex flex-wrap items-center gap-3 md:mt-6">
               <button
                 type="button"
-                onClick={() => onStep(Math.max(0, step - 1))}
+                onClick={() => goStep(Math.max(0, step - 1))}
                 disabled={step === 0}
+                aria-label="Bước trước"
                 className="btn btn-ghost px-4"
               >
-                <ArrowLeft className="size-4" aria-hidden /> Bước trước
+                <ArrowLeft className="size-4" aria-hidden /> <span className="max-sm:hidden">Bước trước</span>
               </button>
               {isLast ? (
-                <button type="button" onClick={onGoPractice} className="btn btn-mint group px-5">
+                <button type="button" onClick={onGoPractice} className="btn btn-mint group flex-1 px-5 sm:flex-none">
                   Sang phần thực hành
                   <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" aria-hidden />
                 </button>
               ) : (
-                <button type="button" onClick={() => onStep(step + 1)} className="btn btn-navy group px-5">
+                <button type="button" onClick={() => goStep(step + 1)} className="btn btn-navy group flex-1 px-5 sm:flex-none">
                   Bước tiếp theo
                   <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </button>
               )}
-              <span className="ml-auto flex items-center gap-1.5" aria-hidden>
+              <span className="ml-auto hidden items-center gap-1.5 sm:flex" aria-hidden>
                 {lesson.steps.map((_, i) => (
                   <motion.span
                     key={i}
@@ -256,49 +330,11 @@ export function LessonTheory({
             </li>
           </ol>
 
-          {/* Khung minh họa */}
-          <div className="md:sticky md:top-24 md:self-start">
-            <figure className="rounded-[22px] border border-line bg-paper p-2.5" data-testid="lesson-figure" data-kind={current.figure.kind}>
-              <div className="flex items-center justify-between gap-2 px-2 pb-2.5 pt-1">
-                <span className="flex items-center gap-1.5" aria-hidden>
-                  <span className="size-2.5 rounded-full bg-[#ff8a80]" />
-                  <span className="size-2.5 rounded-full bg-[#ffd166]" />
-                  <span className="size-2.5 rounded-full bg-mint" />
-                </span>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-                  Minh họa · {step + 1}/{lesson.steps.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={listen}
-                  className={cn(
-                    "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold transition",
-                    playing >= 0 ? "bg-mint text-brand" : "bg-brand text-white hover:bg-brand-hover",
-                  )}
-                >
-                  {playing >= 0 ? <Pause className="size-3.5" aria-hidden /> : <Volume2 className="size-3.5" aria-hidden />}
-                  {playing >= 0 ? "Dừng" : "Nghe thử"}
-                </button>
-              </div>
-              <div className="relative grid min-h-64 place-items-center overflow-hidden rounded-2xl border border-line/70 bg-white px-4 py-7">
-                <div aria-hidden className="bg-grid-light pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={`${lesson.id}-${step}`}
-                    className="relative w-full"
-                    initial={{ opacity: 0, y: 14, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -14, scale: 0.97 }}
-                    transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
-                  >
-                    <FigureView figure={current.figure} playing={playing} />
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-              <figcaption className="px-2 pb-2 pt-4 text-center text-[13px] font-semibold text-ink-muted">{current.figure.caption}</figcaption>
-            </figure>
+          {/* Khung minh họa (tablet/desktop) */}
+          <div className="hidden md:sticky md:top-24 md:block md:self-start">
+            {renderFigure(true)}
             {lesson.icon === "beat" && (
-              <div aria-hidden className="pointer-events-none mx-auto -mt-2 hidden w-16 md:block">
+              <div aria-hidden className="pointer-events-none mx-auto -mt-2 w-16">
                 <Metronome className="h-auto w-full" />
               </div>
             )}

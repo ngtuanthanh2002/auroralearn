@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, Keyboard, MousePointerClick, Piano, Smartphone } from "lucide-react";
 import { useRef } from "react";
 import { Magnetic, Marquee, SplitWords, EASE_OUT_EXPO } from "@/components/ui/motion";
@@ -20,9 +20,6 @@ const TAPE_B = ["Chuột", "Cảm ứng", "Bàn phím", "Đàn MIDI", "Piano ả
 export function CoBanHero({ nextLevel, doneCount }: { nextLevel: number; doneCount: number }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const contentY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 140]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   useOffscreenPause(ref);
 
   const ctaLabel = doneCount === 0 ? "Vào học Level 1" : doneCount >= 7 ? "Ôn lại các bài" : `Học tiếp Level ${nextLevel + 1}`;
@@ -46,10 +43,9 @@ export function CoBanHero({ nextLevel, doneCount }: { nextLevel: number; doneCou
 
       <FloatingInstruments containerRef={ref} />
 
-      <motion.div
-        style={{ y: contentY, opacity: contentOpacity }}
-        className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 pb-40 pt-28 text-center will-change-transform sm:pb-36"
-      >
+      {/* Khối chữ đứng yên khi cuộn (trước đây trôi xuống + mờ dần nên 2 nút bị dải băng che).
+          pointer-events-none để ngón tay/chuột chạm xuyên tới đồ chơi phía sau; phần tử bấm được bật lại bên dưới. */}
+      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 pb-56 pt-28 text-center sm:pb-36 [&_a]:pointer-events-auto [&_button]:pointer-events-auto">
         <motion.div
           initial={reduce ? false : { opacity: 0, y: 16, scale: 0.95 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -70,7 +66,7 @@ export function CoBanHero({ nextLevel, doneCount }: { nextLevel: number; doneCou
           <span className="block text-[clamp(1.15rem,2.3vw,1.75rem)] font-semibold tracking-[0.01em] text-white/85">
             <SplitWords text="Học piano theo" delay={0.15} />
           </span>
-          <span className="relative z-10 -mt-[0.06em] mb-[0.02em] block sm:-mb-[0.16em]">
+          <span className="relative z-10 -mt-[0.06em] mb-3 block sm:-mb-[0.16em]">
             <motion.span
               className="text-aurora inline-block -rotate-3 px-[0.12em] font-serif text-[clamp(4.2rem,11vw,8.75rem)] font-semibold italic leading-[1.02]"
               initial={reduce ? false : { opacity: 0, scale: 0.6, rotate: -14 }}
@@ -147,7 +143,7 @@ export function CoBanHero({ nextLevel, doneCount }: { nextLevel: number; doneCou
             Xem lộ trình 7 level
           </a>
         </motion.div>
-      </motion.div>
+      </div>
 
       {/* Gợi ý kéo đồ chơi */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[7.5rem] z-10 mx-auto hidden max-w-7xl justify-end px-6 sm:flex">

@@ -106,6 +106,12 @@
   html {
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  /* chặn mọi thứ tràn ngang để trang không bị "lắc" sang hai bên trên điện thoại (clip không phá sticky) */
+  html,
+  body {
+    overflow-x: clip;
   }
   body {
     @apply bg-paper font-sans text-ink antialiased;
@@ -280,8 +286,13 @@
     inset -1px 0 0 #d4dae8,
     0 2px 3px rgb(17 22 52 / 0.08);
 }
-.piano-key--white:hover {
-  background: linear-gradient(180deg, #eef2ff 0%, #f8faff 40%, #ffffff 100%);
+@media (hover: hover) {
+  .piano-key--white:hover {
+    background: linear-gradient(180deg, #eef2ff 0%, #f8faff 40%, #ffffff 100%);
+  }
+  .piano-key--black:hover {
+    background: linear-gradient(180deg, #232c66 0%, #121a48 60%, #0a1030 100%);
+  }
 }
 .piano-key--black {
   height: 62%;
@@ -292,9 +303,6 @@
     inset 0 -5px 0 #2a3470,
     inset 1px 0 0 rgb(255 255 255 / 0.08),
     0 6px 10px -2px rgb(5 10 36 / 0.55);
-}
-.piano-key--black:hover {
-  background: linear-gradient(180deg, #232c66 0%, #121a48 60%, #0a1030 100%);
 }
 .piano-key[data-guide="true"].piano-key--white {
   background: linear-gradient(180deg, color-mix(in srgb, var(--guide-color) 18%, white) 0%, color-mix(in srgb, var(--guide-color) 38%, white) 100%);

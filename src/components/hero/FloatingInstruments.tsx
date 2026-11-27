@@ -40,13 +40,13 @@ interface Item {
 const ITEMS: Item[] = [
   { id: "headphones", label: "Tai nghe", Comp: Headphones, className: "-left-6 top-[12%] w-24 sm:left-[4%] sm:top-[17%] md:w-36 xl:w-40", rotate: -14, depth: 0.8, float: 14, duration: 6, delay: 0.3 },
   { id: "guitar", label: "Guitar điện", Comp: Guitar, className: "hidden md:block left-[9%] top-[31%] w-20 xl:w-[5.5rem]", rotate: -26, depth: 1.1, float: 18, duration: 7.5, delay: 0.45 },
-  { id: "drum", label: "Trống snare", Comp: Drum, className: "-left-8 bottom-[19%] w-28 sm:left-[3%] sm:bottom-[19%] md:w-40 xl:w-44", rotate: 8, depth: 0.6, float: 10, duration: 6.5, delay: 0.6 },
+  { id: "drum", label: "Trống snare", Comp: Drum, className: "-left-6 bottom-30 w-24 sm:left-[3%] sm:bottom-[19%] sm:w-28 md:w-40 xl:w-44", rotate: 8, depth: 0.6, float: 10, duration: 6.5, delay: 0.6 },
   { id: "notes", label: "Nốt nhạc", Comp: BeamedNotes, className: "hidden sm:block left-[24%] top-[16%] w-12 md:w-16", rotate: -10, depth: 1.4, float: 20, duration: 5, delay: 0.5 },
   { id: "maracas", label: "Maracas", Comp: Maracas, className: "hidden lg:block left-[19%] bottom-[22%] w-24", rotate: 12, depth: 0.9, float: 16, duration: 5.6, delay: 0.75 },
   { id: "cassette", label: "Băng cassette", Comp: Cassette, className: "hidden md:block right-[20%] top-[13%] w-32 xl:w-36", rotate: 12, depth: 0.7, float: 12, duration: 6.8, delay: 0.4 },
   { id: "vinyl", label: "Đĩa than", Comp: Vinyl, className: "-right-8 top-[10%] w-28 sm:right-[3%] sm:top-[19%] md:w-40 xl:w-44", rotate: 0, depth: 0.5, float: 12, duration: 7, delay: 0.35 },
   { id: "metronome", label: "Máy gõ nhịp", Comp: Metronome, className: "hidden md:block right-[10%] top-[44%] w-20 xl:w-24", rotate: 6, depth: 1, float: 14, duration: 6.2, delay: 0.55 },
-  { id: "synth", label: "Đàn synth", Comp: Synth, className: "-right-10 bottom-[18%] w-40 sm:right-[3%] sm:bottom-[22%] md:w-52 xl:w-60", rotate: -8, depth: 0.7, float: 10, duration: 7.2, delay: 0.7 },
+  { id: "synth", label: "Đàn synth", Comp: Synth, className: "-right-8 bottom-31 w-36 sm:right-[3%] sm:bottom-[22%] sm:w-40 md:w-52 xl:w-60", rotate: -8, depth: 0.7, float: 10, duration: 7.2, delay: 0.7 },
   { id: "mic", label: "Micro", Comp: Microphone, className: "hidden lg:block right-[24%] bottom-[23%] w-14", rotate: 20, depth: 1.3, float: 18, duration: 5.4, delay: 0.85 },
 ];
 
@@ -71,7 +71,7 @@ function FloatingItem({
   const py = useTransform(() => pyMouse.get() + pyScroll.get());
 
   return (
-    <motion.div className={cn("absolute z-0 opacity-80 will-change-transform sm:z-20 sm:opacity-100", item.className)} style={{ x: px, y: py }}>
+    <motion.div className={cn("absolute z-0 opacity-70 will-change-transform sm:z-20 sm:opacity-100", item.className)} style={{ x: px, y: py }}>
       <motion.div
         drag
         dragConstraints={constraints}
@@ -82,7 +82,8 @@ function FloatingItem({
         initial={reduce ? false : { opacity: 0, scale: 0.3, rotate: item.rotate - 40 }}
         animate={{ opacity: 1, scale: 1, rotate: item.rotate }}
         transition={{ type: "spring", stiffness: 110, damping: 13, delay: item.delay }}
-        className="relative isolate cursor-grab touch-none active:cursor-grabbing"
+        // Màn cảm ứng: vuốt dọc vẫn cuộn trang, vuốt ngang để hất đồ chơi (ghi đè touch-action: none mà Motion gắn inline)
+        className="relative isolate cursor-grab touch-none active:cursor-grabbing pointer-coarse:touch-pan-y!"
         title={`${item.label}: kéo thử đi!`}
       >
         {/* quầng sáng tĩnh thay cho drop-shadow (filter trên vật thể chuyển động rất tốn) */}

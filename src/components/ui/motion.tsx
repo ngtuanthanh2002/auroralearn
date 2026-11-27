@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring, type HTMLMotionProps } from "motion/react";
+import { motion, useInView, useMotionValue, useReducedMotion, useSpring, type HTMLMotionProps } from "motion/react";
 import { useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -47,17 +47,19 @@ export function SplitWords({
 }) {
   const reduce = useReducedMotion();
   const words = text.normalize("NFC").split(" ");
-  const animateProps = inView
-    ? { whileInView: { y: "0%", rotate: 0 }, viewport: { once: true, margin: "-40px" } }
-    : { animate: { y: "0%", rotate: 0 } };
+  // Quan sát cả cụm chữ: từng chữ lúc đầu bị che trong khung overflow-hidden nên
+  // IntersectionObserver có thể coi là "không thấy" và chữ không bao giờ hiện (lỗi trên mobile).
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useInView(ref, { once: true, margin: "0px 0px -40px 0px" });
+  const show = !inView || seen;
   return (
-    <span className={className}>
+    <span ref={ref} className={className}>
       {words.map((w, i) => (
         <span key={i} className="-mb-[0.14em] -mt-[0.28em] inline-block overflow-hidden pb-[0.14em] pt-[0.28em] align-bottom">
           <motion.span
             className={cn("inline-block", wordClassName)}
             initial={reduce ? false : { y: "110%", rotate: 4 }}
-            {...animateProps}
+            animate={show ? { y: "0%", rotate: 0 } : { y: "110%", rotate: 4 }}
             transition={{ duration: 0.9, delay: delay + i * stagger, ease: EASE_OUT_EXPO }}
           >
             {w}

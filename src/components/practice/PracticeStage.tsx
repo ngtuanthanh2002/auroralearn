@@ -159,17 +159,19 @@ export function PracticeStage({
   const guideKey = Object.keys(guide)
     .map(Number)
     .sort((a, b) => a - b)[0];
-  useEffect(() => {
+  const scrollPianoTo = useCallback((midi: number, align: "center" | "start") => {
     const box = pianoScroller.current;
     if (!box || box.scrollWidth <= box.clientWidth + 4) return;
-    const target = guideKey ?? 60;
-    const key = box.querySelector<HTMLElement>(`[data-midi="${target}"]`);
+    const key = box.querySelector<HTMLElement>(`[data-midi="${midi}"]`);
     if (!key) return;
     const boxRect = box.getBoundingClientRect();
     const keyRect = key.getBoundingClientRect();
-    const left = box.scrollLeft + (keyRect.left - boxRect.left) - box.clientWidth / 2 + keyRect.width / 2;
-    box.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-  }, [guideKey]);
+    const offset = align === "center" ? box.clientWidth / 2 - keyRect.width / 2 : 28;
+    box.scrollTo({ left: Math.max(0, box.scrollLeft + (keyRect.left - boxRect.left) - offset), behavior: "smooth" });
+  }, []);
+  useEffect(() => {
+    scrollPianoTo(guideKey ?? 60, "center");
+  }, [guideKey, scrollPianoTo]);
   useEffect(() => {
     guideRef.current = guide;
   }, [guide]);
@@ -717,7 +719,7 @@ export function PracticeStage({
         </AnimatePresence>
 
         {/* Công cụ */}
-        <div className="mt-10 flex flex-wrap items-center gap-2.5 border-t border-white/10 pt-8">
+        <div className="mt-10 flex flex-wrap items-center gap-2 border-t border-white/10 pt-8 sm:gap-2.5">
           <button
             type="button"
             onClick={onToggleHints}
@@ -729,7 +731,8 @@ export function PracticeStage({
             )}
           >
             <Keyboard className="size-3.5" aria-hidden />
-            {showHints ? "Đang hiện phím máy tính" : "Hiện phím máy tính"}
+            <span className="sm:hidden">Phím máy tính</span>
+            <span className="max-sm:hidden">{showHints ? "Đang hiện phím máy tính" : "Hiện phím máy tính"}</span>
           </button>
           <button
             type="button"
@@ -741,7 +744,8 @@ export function PracticeStage({
             )}
           >
             <Camera className="size-3.5" aria-hidden />
-            {camera ? "Ẩn camera" : "Tập với camera"}
+            <span className="sm:hidden">{camera ? "Ẩn cam" : "Camera"}</span>
+            <span className="max-sm:hidden">{camera ? "Ẩn camera" : "Tập với camera"}</span>
           </button>
           <button
             type="button"
@@ -760,7 +764,7 @@ export function PracticeStage({
                   ? "MIDI bị chặn quyền"
                   : midi.status === "unsupported"
                     ? "Trình duyệt chưa hỗ trợ MIDI"
-                    : "Kết nối đàn MIDI"}
+                    : <><span className="sm:hidden">MIDI</span><span className="max-sm:hidden">Kết nối đàn MIDI</span></>}
           </button>
           {showHints && (
             <span className="hidden text-[11px] leading-snug text-white/55 lg:inline" data-testid="key-hints-range">
@@ -771,9 +775,26 @@ export function PracticeStage({
 
         <AnimatePresence>{camera && <CameraPanel />}</AnimatePresence>
 
+        {/* Mobile: nhảy nhanh giữa các quãng tám (bàn phím 37 phím phải cuộn ngang) */}
+        <div className="mt-7 flex items-center justify-between gap-3 md:hidden">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-white/55">Chọn quãng</span>
+          <div className="flex rounded-full border border-white/15 bg-white/5 p-0.5" role="group" aria-label="Chọn quãng tám">
+            {[48, 60, 72].map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => scrollPianoTo(m, "start")}
+                className="rounded-full px-3 py-1.5 font-display text-xs font-bold text-white/85 transition-colors active:bg-mint active:text-brand"
+              >
+                C{m / 12 - 1}
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Bàn phím */}
-        <div ref={pianoScroller} className="scrollbar-none -mx-5 mt-7 overflow-x-auto px-5 md:mx-0 md:px-0">
-          <div className="relative min-w-[860px] rounded-2xl bg-linear-to-b from-[#e9eeff] to-white px-3 pb-4 pt-28 shadow-[inset_0_2px_0_rgba(255,255,255,0.8),0_30px_60px_-30px_rgba(0,0,0,0.6)]">
+        <div ref={pianoScroller} className="scrollbar-none -mx-5 mt-3 overflow-x-auto overscroll-x-contain px-5 md:mx-0 md:mt-7 md:px-0">
+          <div className="relative min-w-[820px] rounded-2xl bg-linear-to-b from-[#e9eeff] to-white px-3 pb-4 pt-20 md:pt-28 shadow-[inset_0_2px_0_rgba(255,255,255,0.8),0_30px_60px_-30px_rgba(0,0,0,0.6)]">
             <div aria-hidden className="absolute inset-x-3 top-3 flex items-center justify-between">
               <span className="font-display text-[11px] font-extrabold uppercase tracking-[0.3em] text-brand/40">Aurora · 37 keys</span>
               <span className="flex items-end gap-0.5">
@@ -786,8 +807,8 @@ export function PracticeStage({
                 ))}
               </span>
             </div>
-            <div aria-hidden className="absolute inset-x-3 top-[104px] h-1 rounded-full bg-linear-to-r from-mint via-azure to-mint opacity-70 shadow-[0_0_14px_rgba(23,224,188,0.7)]" />
-            <div className="h-[200px] md:h-[220px]">
+            <div className="relative h-[190px] md:h-[220px]">
+              <div aria-hidden className="absolute inset-x-0 -top-2 h-1 rounded-full bg-linear-to-r from-mint via-azure to-mint opacity-70 shadow-[0_0_14px_rgba(23,224,188,0.7)]" />
               <PianoKeyboard low={48} high={84} active={active} guide={guide} showHints={showHints} onPress={(m, t) => noteOn(m, "pointer", t)} onRelease={noteOff} />
             </div>
           </div>

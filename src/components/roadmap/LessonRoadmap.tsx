@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { Check, Lock, RotateCcw } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LessonIcon } from "@/components/lesson/LessonIcon";
 import { Reveal, SplitWords, EASE_OUT_EXPO } from "@/components/ui/motion";
 import { Headphones, Sparkle } from "@/components/instruments/Instruments";
@@ -59,13 +59,45 @@ export function LessonRoadmap({
   // vạch tiến độ: tới node của bài đang mở
   const trackPct = (Math.max(current, 0) / (LESSONS.length - 1)) * 100;
 
-  // Mobile: tự cuộn tới thẻ đang học
+  const [slide, setSlide] = useState(0);
+  const rafRef = useRef(0);
+
+  // Mobile/tablet: tự cuộn carousel tới thẻ đang học (tính theo vị trí thật trong khung cuộn)
   useEffect(() => {
-    const el = scroller.current?.children[current] as HTMLElement | undefined;
     const box = scroller.current;
-    if (!el || !box || box.scrollWidth <= box.clientWidth) return;
-    box.scrollTo({ left: el.offsetLeft - 20, behavior: "smooth" });
-  }, [current]);
+    const el = box?.children[current] as HTMLElement | undefined;
+    if (!box || !el || box.scrollWidth <= box.clientWidth + 4) return;
+    const padLeft = parseFloat(getComputedStyle(box).scrollPaddingLeft) || 0;
+    const left = box.scrollLeft + el.getBoundingClientRect().left - box.getBoundingClientRect().left - padLeft;
+    box.scrollTo({ left, behavior: reduce ? "auto" : "smooth" });
+  }, [current, reduce]);
+
+  // Chấm chỉ vị trí: tìm thẻ gần mép trái nhất (gom về 1 lần / frame)
+  const onCarouselScroll = () => {
+    cancelAnimationFrame(rafRef.current);
+    rafRef.current = requestAnimationFrame(() => {
+      const box = scroller.current;
+      if (!box) return;
+      const first = box.children[0] as HTMLElement | undefined;
+      const second = box.children[1] as HTMLElement | undefined;
+      if (!first || !second) return;
+      const step = second.offsetLeft - first.offsetLeft;
+      const atEnd = box.scrollLeft + box.clientWidth >= box.scrollWidth - 4;
+      setSlide(atEnd ? LESSONS.length - 1 : Math.round(box.scrollLeft / step));
+    });
+  };
+  useEffect(() => () => cancelAnimationFrame(rafRef.current), []);
+
+  const scrollToSlide = (i: number) => {
+    const box = scroller.current;
+    const el = box?.children[i] as HTMLElement | undefined;
+    if (!box || !el) return;
+    const padLeft = parseFloat(getComputedStyle(box).scrollPaddingLeft) || 0;
+    box.scrollTo({
+      left: box.scrollLeft + el.getBoundingClientRect().left - box.getBoundingClientRect().left - padLeft,
+      behavior: reduce ? "auto" : "smooth",
+    });
+  };
 
   return (
     <section id="lo-trinh" aria-labelledby="lo-trinh-title" className="relative scroll-mt-20">
@@ -141,9 +173,16 @@ export function LessonRoadmap({
             })}
           </div>
 
-          <ol
+          {/* scroll-px-5: khi "hít" thẻ thì chừa lề 20px như phần còn lại của trang.
+              Cả danh sách hiện cùng lúc (không để từng thẻ hiện lúc vuốt tới, gây cảm giác giật) */}
+          <motion.ol
             ref={scroller}
-            className="scrollbar-none -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 pt-1 xl:mx-0 xl:grid xl:grid-cols-7 xl:gap-5 xl:overflow-visible xl:px-0"
+            onScroll={onCarouselScroll}
+            initial={reduce ? false : "hidden"}
+            whileInView="show"
+            viewport={{ once: true, margin: "-40px" }}
+            variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06 } } }}
+            className="scrollbar-none -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto overscroll-x-contain px-5 pb-6 pt-1 xl:mx-0 xl:grid xl:grid-cols-7 xl:gap-5 xl:overflow-visible xl:px-0"
           >
             {LESSONS.map((lesson, i) => {
               const done = completed.has(lesson.id);
@@ -153,11 +192,8 @@ export function LessonRoadmap({
               return (
                 <motion.li
                   key={lesson.id}
-                  className="w-[78%] shrink-0 snap-start sm:w-[46%] md:w-[31%] lg:w-[23%] xl:w-auto"
-                  initial={reduce ? false : { opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{ duration: 0.7, delay: i * 0.06, ease: EASE_OUT_EXPO }}
+                  className="w-[min(80%,19rem)] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] md:w-[calc((100%-2rem)/3)] lg:w-[calc((100%-3rem)/4)] xl:w-auto"
+                  variants={{ hidden: { opacity: 0, y: 30 }, show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE_OUT_EXPO } } }}
                 >
                   <button
                     type="button"
@@ -252,7 +288,30 @@ export function LessonRoadmap({
                 </motion.li>
               );
             })}
-          </ol>
+          </motion.ol>
+
+          {/* Chấm vị trí + gợi ý vuốt (chỉ khi là carousel) */}
+          <div className="mt-2 flex items-center justify-between gap-4 xl:hidden">
+            <div className="flex items-center gap-1.5" role="group" aria-label="Chọn trang lộ trình">
+              {LESSONS.map((l, i) => (
+                <button
+                  key={l.id}
+                  type="button"
+                  onClick={() => scrollToSlide(i)}
+                  aria-label={`Xem level ${i + 1}`}
+                  className="grid h-6 place-items-center"
+                >
+                  <span
+                    className={cn(
+                      "block h-1.5 rounded-full transition-all duration-300",
+                      i === slide ? "w-6 bg-brand" : i === current ? "w-1.5 bg-mint" : "w-1.5 bg-line-strong",
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
+            <span className="text-xs font-semibold text-ink-muted">Vuốt để xem 7 level →</span>
+          </div>
         </nav>
       </div>
 

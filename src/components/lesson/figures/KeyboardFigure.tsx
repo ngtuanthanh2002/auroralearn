@@ -18,7 +18,7 @@ export function KeyboardFigure({ keys, low, high, playing = -1 }: { keys: KeyNot
   const playingMidi = playing >= 0 ? keys[playing]?.midi : undefined;
   const wide = whiteCount > 15;
   const width = whiteCount * W;
-  const labelY = H + 18;
+  const labelY = H + (whiteCount > 15 ? 24 : 18);
 
   const renderKey = (r: (typeof rects)[number]) => {
     const k = byMidi.get(r.midi);
@@ -70,7 +70,7 @@ export function KeyboardFigure({ keys, low, high, playing = -1 }: { keys: KeyNot
             x={x + w / 2}
             y={labelY}
             textAnchor="middle"
-            fontSize={wide ? 11 : 10.5}
+            fontSize={wide ? 17 : 10.5}
             fontWeight={k ? 800 : 600}
             fill={k ? (k.hand === "left" ? "#b45309" : "#2f4bd8") : "#5b6480"}
             fontFamily="var(--font-be-vietnam)"
@@ -83,7 +83,7 @@ export function KeyboardFigure({ keys, low, high, playing = -1 }: { keys: KeyNot
   };
 
   return (
-    <svg viewBox={`-2 -2 ${width + 4} ${labelY + 8}`} className="h-auto w-full" role="img" aria-label="Bàn phím minh họa">
+    <svg viewBox={`${wide ? -14 : -2} -2 ${width + (wide ? 28 : 4)} ${labelY + 8}`} className="h-auto w-full" role="img" aria-label="Bàn phím minh họa">
       {rects.filter((r) => !r.black).map(renderKey)}
       {rects.filter((r) => r.black).map(renderKey)}
     </svg>

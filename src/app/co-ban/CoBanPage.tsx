@@ -7,6 +7,7 @@ import { PracticeStage } from "@/components/practice/PracticeStage";
 import { LessonRoadmap } from "@/components/roadmap/LessonRoadmap";
 import { firstIncomplete, isUnlocked, LESSONS } from "@/lib/lessons";
 import { readCompleted, writeCompleted } from "@/lib/progress";
+import { useMediaQuery } from "@/components/ui/useMediaQuery";
 
 const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
@@ -14,7 +15,10 @@ export function CoBanPage() {
   const [completed, setCompleted] = useState<Set<string>>(() => new Set());
   const [current, setCurrent] = useState(0);
   const [step, setStep] = useState(0);
-  const [showHints, setShowHints] = useState(true);
+  // Màn cảm ứng không có bàn phím máy tính: mặc định ẩn chữ phím, người dùng vẫn bật lại được
+  const touchOnly = useMediaQuery("(hover: none) and (pointer: coarse)");
+  const [hintsPref, setHintsPref] = useState<boolean | null>(null);
+  const showHints = hintsPref ?? !touchOnly;
 
   // Tiến độ lưu trên máy (localStorage): đọc sau khi mount để khớp HTML prerender
   useEffect(() => {
@@ -86,7 +90,7 @@ export function CoBanPage() {
             index={current}
             done={done}
             showHints={showHints}
-            onToggleHints={() => setShowHints((s) => !s)}
+            onToggleHints={() => setHintsPref(!showHints)}
             onComplete={complete}
             onNextLesson={() => select(current + 1)}
           />
