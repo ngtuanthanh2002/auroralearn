@@ -140,12 +140,12 @@ export function NavLinks({ variant, onNavigate }: { variant: "bar" | "menu"; onN
 /**
  * Lối vào mini game, đặt ngay cạnh logo (khách 2026-11-08: "chữ minigame màu đỏ để qua góc trái bên cạnh chữ AURORA",
  * "bắt buộc đăng nhập mới hiện chữ minigame"). Hiện ở mọi cỡ màn hình, không nằm trong menu gập.
+ * Từ 2026-11-30 hiện cả khi chưa đăng nhập (khách đổi ý: "cho hiện luôn khi chưa đăng nhập"); trang /game tự nhắc
+ * đăng nhập để chơi (SignInRequired trong GameClient.tsx).
  * Luôn chữ đỏ nhấp nháy (khách 2026-11-07); đang ở trang game thì có thêm gạch mint như mọi mục đang mở.
  */
 export function GameNavLink() {
   const pathname = usePathname();
-  const { user } = useAuth();
-  if (!user) return null;
   const active = pathname === "/game";
   return (
     <Link

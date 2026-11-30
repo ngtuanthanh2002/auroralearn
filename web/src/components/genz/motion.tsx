@@ -96,7 +96,9 @@ export function Marquee({
     </div>
   );
   return (
-    <div className={cn("flex overflow-hidden", className)}>
+    // overflow-hidden cắt cả chiều dọc: dấu chồng của chữ hoa tiếng Việt (Ỗ, Ẫ, Ễ) cao hơn dòng chữ nên bị mất
+    // dấu ngã, "MỖI" thành "MÔI". py-2 nới vùng cắt, -my-2 trả lại đúng chiều cao cũ nên bố cục không đổi.
+    <div className={cn("-my-2 flex overflow-hidden py-2", className)}>
       <div className={cn("flex w-max will-change-transform", reverse ? "animate-marquee-reverse" : "animate-marquee")}>
         {row}
         {row}
