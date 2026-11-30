@@ -1,0 +1,27 @@
+# Phiên bản đã cài thật trong server/.venv (Python 3.12) - lấy từ `pip freeze` / `pip show`.
+# KHÔNG thêm thư viện AI nặng (torch, tensorflow, demucs, basic-pitch...) vào đây.
+fastapi==0.141.1
+starlette==1.6.0
+uvicorn==0.52.4
+sqlmodel==0.0.42
+SQLAlchemy==2.0.52
+pydantic==2.13.5
+pydantic-settings==2.15.0
+python-multipart==0.0.32
+music21==10.5.0
+pretty_midi==0.2.11.post0
+mido==1.3.3
+numpy==2.5.3
+# [crypto] kéo theo cryptography: cần cho RS256 khi kiểm chữ ký ID token Google
+PyJWT[crypto]==2.14.0
+cryptography==50.0.2
+pwdlib[argon2]==0.3.1
+argon2-cffi==25.1.0
+# production: Supabase PostgreSQL (driver psycopg 3), migration, Supabase Storage (S3)
+psycopg[binary]==3.3.5
+alembic==1.20.0
+boto3==1.43.93
+# gọi API PayOS (app/services/payos.py); cũng là thư viện TestClient của FastAPI dùng
+httpx==0.28.1
+# test
+pytest==9.1.1

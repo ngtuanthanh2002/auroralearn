@@ -1,0 +1,16 @@
+{
+  "name": "camera-eval",
+  "version": "1.0.0",
+  "description": "Các script mở web PianoAI trong Chrome, dùng **camera giả** (Chrome phát file video như webcam) để đo:",
+  "main": "accuracy-record.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

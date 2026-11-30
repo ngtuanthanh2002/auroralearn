@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pianoai-analyzer"
+version = "0.1.0"
+description = "PianoAI | pipeline phân tích nhạc (lý thuyết thuần + pipeline audio chạy trên Kaggle GPU)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Proprietary" }
+# Dependency lõi CHỈ gồm thư viện nhẹ: server cài `pip install -e analyzer` KHÔNG kèm extra.
+# `schema.py`, `theory/`, `export.py` chỉ được dùng những gói dưới đây.
+dependencies = [
+    "pydantic>=2.7",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "pretty_midi>=0.2.11",
+    "music21>=10.0",
+]
+
+[project.optional-dependencies]
+# Thư viện AI nặng - CHỈ cài trên Kaggle GPU (xem kaggle/requirements-kaggle.txt).
+# basic-pitch KHÔNG nằm ở đây: basic-pitch 0.4.0 đòi tensorflow<2.15.1 trên Linux py>=3.11,
+# nên runner Kaggle cài riêng bằng `pip install --no-deps basic-pitch==0.4.0` + dep thủ công.
+# torch/torchaudio KHÔNG liệt kê: dùng bản có sẵn trong image Kaggle (demucs/beat_this tự khai báo).
+audio = [
+    "demucs==4.1.0",
+    "beat-this==1.1.0",
+    "torchcrepe==0.0.24",
+    "onnxruntime==1.30.0",
+    "librosa==1.0.0",
+    "soundfile>=0.12.1",
+    "soxr>=1.0.0",
+    # dep của basic-pitch 0.4.0 (đọc từ METADATA PyPI), cài tay vì basic-pitch cài --no-deps
+    "resampy>=0.2.2,<0.4.3",
+    "scikit-learn",
+    "mir_eval>=0.6",
+]
+eval = ["mir_eval==0.8.2"]
+dev = ["pytest>=8", "mir_eval==0.8.2"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pianoai_analyzer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

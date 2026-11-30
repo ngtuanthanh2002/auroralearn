@@ -1,0 +1,30 @@
+# Dependency cho kernel Kaggle (runner.py cài bằng: pip install -c constraints.txt -r requirements-kaggle.txt)
+# Phiên bản đã VERIFY từ PyPI JSON ngày 2026-09-13 (xem CLAUDE.md mục 3c):
+#   demucs 4.1.0 (py>=3.10, torch>=2.1) · beat-this 1.1.0 (numpy>=1.20, torch>=2, torchaudio, einops,
+#   rotary-embedding-torch, soxr) · torchcrepe 0.0.24 (librosa>=0.9.1, resampy, scipy, torch, torchaudio, tqdm)
+#   · onnxruntime 1.30.0 (py>=3.11) · librosa 1.0.0 (py>=3.12, numpy>=2.1) · pretty_midi 0.2.11.post0
+#   · music21 10.5.0 · mir_eval 0.8.2
+# torch/torchaudio/torchvision: KHÔNG liệt kê - dùng bản có sẵn trong image Kaggle; runner ghim bằng constraints.
+# basic-pitch==0.4.0: KHÔNG liệt kê - runner cài riêng `--no-deps` (bản đầy đủ đòi tensorflow<2.15.1).
+# [CẦN VERIFY trên Kaggle] toàn bộ tổ hợp này resolve được với numpy/torch có sẵn trong image.
+
+# --- lõi analyzer (nhẹ) ---
+pydantic>=2.7
+scipy>=1.11
+pretty_midi==0.2.11.post0
+music21==10.5.0
+
+# --- AI / audio ---
+demucs==4.1.0
+beat-this==1.1.0
+torchcrepe==0.0.24
+onnxruntime==1.30.0
+librosa==1.0.0
+soundfile>=0.12.1
+soxr>=1.0.0
+
+# --- dep của basic-pitch 0.4.0 (từ METADATA PyPI; trừ tensorflow/coremltools/tflite) ---
+resampy>=0.2.2,<0.4.3
+scikit-learn
+mir_eval==0.8.2
+typing-extensions

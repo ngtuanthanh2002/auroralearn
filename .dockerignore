@@ -1,0 +1,14 @@
+.git
+**/.venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.env
+**/.env.local
+web
+docs
+server/data
+server/tests
+analyzer/tests
+analyzer/.cache
+kaggle/.build

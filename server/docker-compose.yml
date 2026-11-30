@@ -1,0 +1,27 @@
+# Chạy trên VPS, trong thư mục server/:  docker compose up -d --build
+# API chỉ lắng nghe 127.0.0.1:8010 trên host; Caddy (đã có sẵn trên VPS) làm HTTPS và reverse proxy.
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+      args:
+        # Production dùng KaggleDispatcher (phân tích MP3 tự động) → cần kaggle CLI trong image.
+        INSTALL_KAGGLE_CLI: "true"
+    container_name: pianoai-api
+    env_file: .env
+    ports:
+      - "127.0.0.1:8010:8010"
+    volumes:
+      # cache file S3 tạm, thư mục làm việc job Kaggle (dữ liệu chính nằm ở Supabase)
+      - pianoai-data:/app/server/data
+    restart: unless-stopped
+    # Xoay vòng log (driver json-file của Docker): VPS dùng chung, không đặt thì log container lớn dần không giới hạn.
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  pianoai-data:

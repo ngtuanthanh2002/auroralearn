@@ -1,0 +1,1089 @@
+@import "tailwindcss";
+
+:root {
+  /* ===== Nhận diện Aurora (logo khách gửi 2026-09-16) =====
+     Navy #0e186f: chữ trong logo, dùng cho tiêu đề, nút chính, nền sân khấu.
+     Mint #17e0bc: dãy phím trong logo, dùng làm điểm nhấn (gạch chân, thanh tiến trình, phím dẫn). */
+  --brand: #0e186f;
+  --brand-hover: #182a9e;
+  --brand-soft: #e7e9f6;
+  --mint: #17e0bc;
+  --mint-hover: #10cfac;
+  --mint-soft: #e2fbf5;
+  /* Mint nguyên bản quá sáng để làm chữ trên nền trắng (tương phản < 3:1) -> bản đậm cho chữ/icon. */
+  --mint-ink: #0a6a5a;
+
+  /* Nền sáng: giấy nhạc, không dùng nền đen bóng kiểu mặc định */
+  --paper: #f7f8fb;
+  --surface: #ffffff;
+  --surface-2: #eef1f7;
+  --line: #dde2ee;
+  --line-strong: #c6cddf;
+  --ink: #111634;
+  --ink-muted: #5b6480;
+
+  /* Sân khấu luyện tập: nốt rơi và bàn phím nằm trên nền navy đậm cho dễ nhìn */
+  --stage: #0b1236;
+  --stage-2: #151e4d;
+  --on-stage: #e9ecff;
+  --on-stage-muted: #9fa9d8;
+
+  /* Màu dữ liệu (nền sáng). Đã chạy validate_palette.js (skill dataviz, mode light) ngày 2026-09-16:
+     cặp tay và bộ 4 màu đều PASS cả 5 kiểm tra (dải độ sáng, sắc độ, phân biệt mù màu, tương phản). */
+  --hand-right: #2f4bd8;
+  --hand-left: #d97706;
+  --neutral-press: #2f4bd8;
+  --hit: #0d9488;
+  --wrong: #dc2626;
+  --missed: #94a3b8;
+  --guide: #17e0bc;
+
+  /* ===== Phong cách GenZ (2026-11-29): navy + mint giữ làm gốc, thêm CAM "flame" làm điểm nhấn nghịch ngợm,
+     xanh điện cho chuyển sắc. Cam luôn đi với chữ navy (#0e186f trên #ff7a1a ~ 5.6:1); chữ cam trên nền trắng dùng
+     --flame-ink (~4.9:1). */
+  --flame: #ff7a1a;
+  --flame-hover: #ff8f3d;
+  --flame-soft: #fff1e6;
+  --flame-ink: #b4500a;
+  --electric: #2f4bd8;
+  --azure: #4f7bff;
+  --sky: #8fb0ff;
+
+  /* GenZ v2 (2026-11-29, user: "nghịch hơn, thêm màu"): thêm vàng nắng, hồng kẹo, tím nho. Màu nền nổi luôn đi với
+     chữ navy. --pop là màu bóng cứng của nút/thẻ: navy trên nền sáng, mint neon trên nền tối. */
+  --sun: #ffd23f;
+  --sun-soft: #fff6d6;
+  --pink: #ff6fae;
+  --pink-soft: #ffe6f1;
+  --grape: #7c4dff;
+  --grape-soft: #efe9ff;
+  --grape-ink: #5b2bd9;
+  --pop: var(--brand);
+}
+
+@theme inline {
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-soft: var(--brand-soft);
+  --color-mint: var(--mint);
+  --color-mint-hover: var(--mint-hover);
+  --color-mint-soft: var(--mint-soft);
+  --color-mint-ink: var(--mint-ink);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-stage: var(--stage);
+  --color-stage-2: var(--stage-2);
+  --color-on-stage: var(--on-stage);
+  --color-on-stage-muted: var(--on-stage-muted);
+  --color-hand-right: var(--hand-right);
+  --color-hand-left: var(--hand-left);
+  --color-hit: var(--hit);
+  --color-wrong: var(--wrong);
+  --color-missed: var(--missed);
+  --color-guide: var(--guide);
+  --color-flame: var(--flame);
+  --color-flame-hover: var(--flame-hover);
+  --color-flame-soft: var(--flame-soft);
+  --color-flame-ink: var(--flame-ink);
+  --color-electric: var(--electric);
+  --color-azure: var(--azure);
+  --color-sky: var(--sky);
+  --color-sun: var(--sun);
+  --color-sun-soft: var(--sun-soft);
+  --color-pink: var(--pink);
+  --color-pink-soft: var(--pink-soft);
+  --color-grape: var(--grape);
+  --color-grape-soft: var(--grape-soft);
+  --color-grape-ink: var(--grape-ink);
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-marquee: marquee 36s linear infinite;
+  --animate-marquee-reverse: marquee 42s linear infinite reverse;
+  --animate-spin-slow: spin 9s linear infinite;
+  --animate-ping-soft: ping-soft 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-aurora-1: aurora-1 18s ease-in-out infinite alternate;
+  --animate-aurora-2: aurora-2 22s ease-in-out infinite alternate;
+  --animate-swing: swing 1.5s ease-in-out infinite alternate;
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ===== Thành phần dùng chung theo mẫu MelodyMentor (khách gửi 2026-10-22, số đo trong docs/19.09.26.md mục 20) =====
+   Đặt trong @layer components để class tiện ích (px-*, text-*) vẫn ghi đè được khi một chỗ cần khác. */
+@layer components {
+  /* Thẻ: nền trắng, bo 10 px, bóng rõ, không viền (mẫu: radius 10px, shadow rgba(0,0,0,.1) 0 10px 30px) */
+  .card {
+    background: var(--surface);
+    border: 1px solid color-mix(in oklab, var(--line) 70%, transparent);
+    border-radius: 22px;
+    box-shadow:
+      0 1px 2px rgba(17, 22, 52, 0.04),
+      0 22px 48px -28px rgba(14, 24, 111, 0.3);
+  }
+
+  /* Nút pill (mẫu: bo 30 px, padding 12x24). Chữ trắng trên mint chỉ đạt 1.69:1 nên nút mint dùng chữ navy (9.01:1). */
+  .btn-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.625rem 1.25rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    transition:
+      background-color 250ms,
+      border-color 250ms,
+      color 250ms,
+      box-shadow 250ms,
+      transform 250ms var(--ease-out-expo),
+      filter 250ms;
+  }
+  .btn-pill:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  .btn-pill:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+  }
+  .btn-pill:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btn-mint {
+    background: var(--mint);
+    color: var(--brand);
+    box-shadow: 0 10px 24px -10px rgba(23, 224, 188, 0.75);
+  }
+  .btn-mint:hover:not(:disabled) {
+    background: var(--mint-hover);
+    box-shadow: 0 14px 30px -10px rgba(23, 224, 188, 0.95);
+  }
+  /* Nút cam: điểm nhấn "nghịch", chữ navy cho đủ tương phản */
+  .btn-flame {
+    background: var(--flame);
+    color: var(--brand);
+    box-shadow: 0 10px 24px -10px rgba(255, 122, 26, 0.8);
+  }
+  .btn-flame:hover:not(:disabled) {
+    background: var(--flame-hover);
+    box-shadow: 0 14px 30px -10px rgba(255, 122, 26, 0.95);
+  }
+  .btn-navy {
+    background: var(--brand);
+    color: #ffffff;
+    box-shadow: 0 10px 24px -12px rgba(14, 24, 111, 0.8);
+  }
+  .btn-navy:hover:not(:disabled) {
+    background: var(--brand-hover);
+  }
+  .btn-outline {
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .btn-outline:hover:not(:disabled) {
+    border-color: var(--brand);
+    color: var(--brand);
+  }
+  /* Nút phụ trên nền tối (header, dải navy) */
+  .btn-outline-light {
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+  }
+  .btn-outline-light:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Icon trong vòng tròn mint (mẫu: 60-77 px) */
+  .icon-circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    flex: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #7cf5dd 0%, var(--mint) 55%, #0fbf9f 100%);
+    color: var(--brand);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 12px 24px -12px rgba(13, 148, 136, 0.7);
+  }
+  /* Biến thể cam cho lưới tính năng xen kẽ */
+  .icon-circle.icon-flame {
+    background: linear-gradient(135deg, #ffc08f 0%, var(--flame) 60%, #e8600a 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      0 12px 24px -12px rgba(232, 96, 10, 0.75);
+  }
+
+  /* Linh vật trợ lý (khách 2026-10-22 "muốn kiểu mascot 3D một xí"): ảnh vẫn là ảnh 2D khách gửi, tạo cảm giác khối bằng
+     bóng đổ dưới chân, bóng trong ở đáy, vệt bóng sáng phía trên, nhẹ nhàng nổi lên hạ xuống và nghiêng theo chuột.
+     Muốn 3D thật thì cần khách gửi ảnh render (PNG nền trong) hoặc mô hình 3D. */
+  .mascot-3d {
+    position: relative;
+    transform-style: preserve-3d;
+    box-shadow:
+      inset 0 -10px 14px -6px rgba(14, 24, 111, 0.35),
+      inset 0 8px 10px -6px rgba(255, 255, 255, 0.9),
+      0 18px 28px -12px rgba(14, 24, 111, 0.55),
+      0 2px 4px rgba(14, 24, 111, 0.15);
+    animation: mascot-float 3.2s ease-in-out infinite;
+    transition: transform 200ms ease-out;
+  }
+  .mascot-3d::before {
+    content: "";
+    position: absolute;
+    left: 14%;
+    top: 7%;
+    width: 46%;
+    height: 32%;
+    border-radius: 9999px;
+    background: radial-gradient(ellipse at 50% 40%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.15) 60%, transparent 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .mascot-3d:hover {
+    animation-play-state: paused;
+    transform: perspective(300px) rotateX(10deg) rotateY(-12deg) scale(1.06);
+  }
+  .mascot-floor {
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: -10px;
+    height: 12px;
+    border-radius: 9999px;
+    background: radial-gradient(ellipse at center, rgba(14, 24, 111, 0.35) 0%, rgba(14, 24, 111, 0) 70%);
+    animation: mascot-floor 3.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes mascot-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  @keyframes mascot-floor {
+    0%,
+    100% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scaleX(0.8);
+      opacity: 0.6;
+    }
+  }
+
+  /* Nhãn nhỏ trên tiêu đề (mẫu: "EXCLUSIVE CLASS", mint, in hoa, 16 px/500) */
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mint-ink);
+  }
+  .kicker::before {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    flex: none;
+    border-radius: 9999px;
+    background: var(--mint);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--mint) 22%, transparent);
+  }
+  .kicker-on-dark {
+    color: var(--mint);
+  }
+  .kicker-flame {
+    color: var(--flame-ink);
+  }
+  .kicker-flame::before {
+    background: var(--flame);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--flame) 22%, transparent);
+  }
+
+  /* Chip "kính" trên nền tối: không dùng backdrop-filter (tốn khi nền phía sau chuyển động) */
+  .chip-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+    padding: 0.375rem 0.875rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Chữ chuyển sắc cho từ nhấn (thường đi kèm font-serif italic) */
+  .text-aurora {
+    background-image: linear-gradient(100deg, #17e0bc 0%, #7cf5dd 35%, #8fb0ff 70%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-aurora-ink {
+    background-image: linear-gradient(100deg, #0a6a5a 0%, #0d9488 35%, #2f4bd8 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .text-flame {
+    background-image: linear-gradient(100deg, #ff7a1a 0%, #ffb15c 55%, #ff5f8f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Đốm sáng nền: gradient tròn mềm thay cho filter: blur() cỡ lớn (nhẹ GPU) */
+  .blob {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    background: radial-gradient(closest-side, var(--blob), transparent);
+  }
+  /* Lưới mờ kiểu bản vẽ */
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-light {
+    background-image:
+      linear-gradient(rgba(14, 24, 111, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14, 24, 111, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  /* Nhấp nhô lơ lửng chạy trên compositor */
+  .bob {
+    animation: bob var(--bob-dur, 6s) ease-in-out var(--bob-delay, 0s) infinite;
+    will-change: transform;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html,
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+/* Nền giấy chấm bi (GenZ v2) */
+body {
+  background-image: radial-gradient(rgba(14, 24, 111, 0.075) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+body {
+  font-family: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Tiêu đề phải xuống dòng (màn hình hẹp, cột hẹp) thì chia các dòng dài gần bằng nhau thay vì để một chữ mồ côi ở
+   dòng dưới (user báo 2026-10-25: "Sáu việc hệ thống làm thay một người / kèm"). Trong layer base nên class
+   `text-wrap` của Tailwind vẫn ghi đè được. Trình duyệt chưa hỗ trợ thì chỉ chia dòng như cũ. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  /* Đoạn văn: tránh dòng cuối chỉ còn một chữ (ví dụ "riêng." ở dải tiêu đề trang Bảng giá). */
+  p {
+    text-wrap: pretty;
+  }
+}
+
+/* Nền khi chưa có ảnh (PhotoSlot) */
+.photo-fallback {
+  background:
+    repeating-linear-gradient(135deg, rgba(14, 24, 111, 0.05) 0 2px, transparent 2px 14px),
+    var(--surface-2);
+}
+
+/* Tiêu đề: mẫu MelodyMentor dùng weight 700, không giãn chữ. Rule không nằm trong layer nên thắng cả `font-medium`
+   của các tiêu đề cũ: mọi tiêu đề đều đậm như mẫu mà không phải sửa từng file. */
+.font-display {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  font-feature-settings: "liga", "kern";
+  font-variant-numeric: lining-nums;
+}
+
+/* Nền khuông nhạc: các nhóm 5 dòng kẻ rất mờ (còn dùng ở trang đăng nhập). */
+.staff-bg {
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0 44px,
+    rgba(14, 24, 111, 0.07) 44px 45px,
+    transparent 45px 53px,
+    rgba(14, 24, 111, 0.07) 53px 54px,
+    transparent 54px 62px,
+    rgba(14, 24, 111, 0.07) 62px 63px,
+    transparent 63px 71px,
+    rgba(14, 24, 111, 0.07) 71px 72px,
+    transparent 72px 80px,
+    rgba(14, 24, 111, 0.07) 80px 81px,
+    transparent 81px 140px
+  );
+}
+
+/* Viền focus bàn phím đồng bộ màu thương hiệu (không để viền mặc định của trình duyệt). */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Sân khấu luyện tập (nốt rơi, bàn phím, khung camera): nền navy đậm của thương hiệu */
+.stage {
+  background: var(--stage);
+  color: var(--on-stage);
+  border: 1px solid color-mix(in oklab, var(--stage) 60%, #ffffff 40%);
+}
+
+/* ===== Bàn phím piano ===== */
+.piano {
+  position: relative;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+.piano-key {
+  position: absolute;
+  top: 0;
+  transition:
+    transform 70ms ease-out,
+    box-shadow 120ms ease-out,
+    background 120ms ease-out;
+  will-change: transform;
+}
+
+.piano-key--white {
+  height: 100%;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, #f6f1e8 0%, #fdfaf4 70%, #e9e0d2 100%);
+  box-shadow:
+    inset 0 -6px 0 #d8ccb9,
+    inset -1px 0 0 rgba(40, 30, 20, 0.2),
+    0 10px 18px -12px rgba(0, 0, 0, 0.8);
+  z-index: 1;
+}
+
+.piano-key--black {
+  height: 62%;
+  border-radius: 0 0 7px 7px;
+  background: linear-gradient(180deg, #34302b 0%, #1a1714 55%, #0a0908 100%);
+  box-shadow:
+    inset 0 -5px 0 #050403,
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    0 8px 12px -4px rgba(0, 0, 0, 0.75);
+  z-index: 3;
+}
+
+.piano-key[data-active="true"].piano-key--white {
+  transform: translateY(3px);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--key-color) 30%, #ffffff) 0%, color-mix(in oklab, var(--key-color) 55%, #ffffff) 100%);
+  box-shadow:
+    inset 0 -2px 0 color-mix(in oklab, var(--key-color) 70%, #000),
+    0 0 18px -4px var(--key-color);
+}
+
+.piano-key[data-active="true"].piano-key--black {
+  transform: translateY(2px);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--key-color) 55%, #1f1b17) 0%, color-mix(in oklab, var(--key-color) 35%, #0a0908) 100%);
+  box-shadow:
+    inset 0 -2px 0 #000,
+    0 0 14px -4px var(--key-color);
+}
+
+/* Nốt cần nhấn trong chế độ học */
+.piano-key[data-guide="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 12% 8% 12%;
+  height: 22%;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, var(--guide-color), transparent);
+  animation: guide-pulse 1.1s ease-in-out infinite;
+}
+
+/* Đầu ngón tay (camera) đang ở trên phím */
+.piano-key[data-hover="true"] {
+  outline: 2px solid var(--hover-color);
+  outline-offset: -3px;
+}
+
+@keyframes guide-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* Chùm sáng bay lên khi nhấn */
+.key-beam {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 70%;
+  height: 140px;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  pointer-events: none;
+  background: linear-gradient(0deg, var(--key-color) 0%, color-mix(in oklab, var(--key-color) 40%, transparent) 35%, transparent 100%);
+  filter: blur(6px);
+  border-radius: 999px 999px 0 0;
+  animation: beam-rise 420ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes beam-rise {
+  from {
+    opacity: 0.95;
+    transform: translateX(-50%) scaleY(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-50%) scaleY(1);
+  }
+}
+
+/* Tia lửa */
+.spark {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--key-color);
+  box-shadow: 0 0 6px var(--key-color);
+  pointer-events: none;
+  animation: spark-fly 520ms ease-out forwards;
+}
+
+@keyframes spark-fly {
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), var(--dy)) scale(0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key-beam,
+  .spark,
+  .piano-key[data-guide="true"]::after {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ---------- Hiệu ứng xuất hiện khi cuộn tới (RevealObserver) ----------
+   Thông số đo trên trang mẫu MelodyMentor (Elementor + Animate.css, 2026-10-25): 1,25 s, ease, đi vào từ khoảng cách
+   100% kích thước phần tử, độ trễ 200-375 ms. Chỉ ẩn khi html có data-motion="on" (xem layout.tsx). */
+@keyframes reveal-fade-up {
+  from { opacity: 0; transform: translate3d(0, 32px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-fade-left {
+  from { opacity: 0; transform: translate3d(-40px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-fade-right {
+  from { opacity: 0; transform: translate3d(40px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reveal-zoom-in {
+  0% { opacity: 0; transform: scale3d(0.92, 0.92, 1); }
+  100% { opacity: 1; transform: none; }
+}
+html[data-motion="on"] [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+html[data-motion="on"] [data-reveal][data-revealed] {
+  animation-duration: 0.8s;
+  animation-timing-function: var(--ease-out-expo);
+  /* backwards, không phải both: hết hiệu ứng thì trả lại style thường, để transform khi rê chuột (.lift) còn tác dụng */
+  animation-fill-mode: backwards;
+}
+html[data-motion="on"] [data-reveal="fade-up"][data-revealed] { animation-name: reveal-fade-up; }
+html[data-motion="on"] [data-reveal="fade-left"][data-revealed] { animation-name: reveal-fade-left; }
+html[data-motion="on"] [data-reveal="fade-right"][data-revealed] { animation-name: reveal-fade-right; }
+html[data-motion="on"] [data-reveal="zoom-in"][data-revealed] { animation-name: reveal-zoom-in; }
+[data-reveal-delay="100"] { animation-delay: 100ms; }
+[data-reveal-delay="200"] { animation-delay: 200ms; }
+[data-reveal-delay="300"] { animation-delay: 300ms; }
+[data-reveal-delay="350"] { animation-delay: 350ms; }
+[data-reveal-delay="375"] { animation-delay: 375ms; }
+[data-reveal-delay="400"] { animation-delay: 400ms; }
+[data-reveal-delay="500"] { animation-delay: 500ms; }
+[data-reveal-delay="600"] { animation-delay: 600ms; }
+
+/* Phần tử trượt ngang 100% không được làm trang rộng ra. Đặt ở main/footer chứ không ở body: overflow của body bị
+   chuyển lên khung nhìn và trang vẫn đo được bề rộng thừa (đo 501 px). `clip` (không phải `hidden`) để không tạo
+   vùng cuộn mới, phần tử sticky bên trong vẫn chạy. */
+main,
+footer {
+  overflow-x: clip;
+}
+
+/* Rê chuột: thẻ nhấc lên, icon tròn "pop" như icon mạng xã hội của mẫu (elementor-animation-pop), nút đổi màu 0,3 s. */
+.lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 50px -26px rgba(14, 24, 111, 0.45);
+}
+@keyframes icon-pop {
+  50% { transform: scale(1.2); }
+}
+.group:hover .icon-circle {
+  animation: icon-pop 0.3s linear 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lift,
+  .lift:hover {
+    transition: none;
+    transform: none;
+  }
+  .group:hover .icon-circle {
+    animation: none;
+  }
+}
+
+/* Đổi tab nhạc cụ ở trang chủ: nội dung mới hiện dần thay vì nhảy bụp. */
+@keyframes tab-fade {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: none; }
+}
+html[data-motion="on"] .tab-fade {
+  animation: tab-fade 0.45s ease both;
+}
+
+/* Đang chơi mini game: nút trợ lý nằm đè lên làn phải trên điện thoại, chạm nhầm là mở khung chat giữa lượt. */
+html[data-game-playing="on"] [data-chat-widget] {
+  display: none;
+}
+
+/* Mục menu nổi bật (Mini game): chữ đỏ, sáng lên rồi dịu đi liên tục. Khách yêu cầu 2026-11-07: "màu đỏ mà kiểu nhấp
+   nháy lung linh xíu". Tương phản tính theo công thức WCAG: #ff6b6b trên navy header 5.49:1. Người bật "giảm chuyển
+   động" chỉ thấy chữ đỏ đứng yên. */
+.nav-highlight {
+  color: #ff6b6b;
+  animation: nav-glow 1.6s ease-in-out infinite;
+}
+.nav-highlight:hover {
+  color: #ff8a8a;
+}
+@keyframes nav-glow {
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow: 0 0 0 rgba(255, 107, 107, 0);
+  }
+  50% {
+    opacity: 0.72;
+    text-shadow: 0 0 10px rgba(255, 107, 107, 0.9), 0 0 18px rgba(255, 107, 107, 0.45);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-highlight {
+    animation: none;
+  }
+}
+
+/* ===== Phong cách GenZ: keyframes dùng chung ===== */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, calc(var(--bob-y, 12px) * -1), 0) rotate(var(--bob-r, 3deg)); }
+}
+@keyframes ping-soft {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(2.1); opacity: 0; }
+}
+@keyframes aurora-1 {
+  0% { transform: translate3d(-8%, -6%, 0) scale(1); }
+  100% { transform: translate3d(10%, 8%, 0) scale(1.18); }
+}
+@keyframes aurora-2 {
+  0% { transform: translate3d(6%, 4%, 0) scale(1.08); }
+  100% { transform: translate3d(-12%, -6%, 0) scale(0.92); }
+}
+@keyframes swing {
+  from { transform: rotate(-24deg); }
+  to { transform: rotate(24deg); }
+}
+@keyframes key-glow {
+  0%, 70%, 100% { fill: #ffffff; }
+  10%, 30% { fill: #17e0bc; }
+}
+
+/* Khối đã cuộn khỏi màn hình (data-offscreen do useOffscreenPause đặt): dừng animation lặp để nhường tài nguyên */
+[data-offscreen="true"] *,
+[data-offscreen="true"] *::before,
+[data-offscreen="true"] *::after {
+  animation-play-state: paused !important;
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--brand);
+}
+
+/* Viền gradient xoay cho thẻ đang được chọn (lộ trình Học cơ bản): xoay một lớp conic bằng transform */
+.ring-spin {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.ring-spin::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 220%;
+  aspect-ratio: 1;
+  z-index: -2;
+  background: conic-gradient(#17e0bc, #4f7bff, #ff7a1a, #17e0bc);
+  transform: translate(-50%, -50%);
+  animation: ring-rotate 4s linear infinite;
+}
+.ring-spin::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  border-radius: 18px;
+  background: #fff;
+}
+@keyframes ring-rotate {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring-spin::before { animation: none; }
+}
+
+/* =====================================================================================================
+   GenZ v2 "sticker" (2026-11-29): viền mực đậm + bóng cứng lệch, màu nổi, nhãn dán nghiêng.
+   Đặt trong @layer components (sau các khai báo cũ) để thắng kiểu cũ nhưng class tiện ích (px-*, py-*) vẫn ghi đè được.
+   ===================================================================================================== */
+
+/* Trên nền tối: bóng cứng màu mint neon cho nổi */
+[class~="bg-stage"],
+[class*="bg-stage/"],
+[class~="bg-brand"],
+.stage,
+footer {
+  --pop: var(--mint);
+}
+
+@layer components {
+  .card {
+    border: 2px solid var(--brand);
+    border-radius: 22px;
+    box-shadow: 6px 6px 0 var(--pop);
+  }
+
+  .btn-pill {
+    border: 2px solid var(--brand);
+    box-shadow: 3px 3px 0 var(--pop);
+    font-weight: 800;
+    letter-spacing: -0.005em;
+    transition:
+      transform 160ms var(--ease-out-expo),
+      box-shadow 160ms var(--ease-out-expo),
+      background-color 200ms,
+      color 200ms;
+  }
+  .btn-pill:hover:not(:disabled) {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--pop);
+  }
+  .btn-pill:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--pop);
+  }
+  .btn-mint,
+  .btn-mint:hover:not(:disabled) {
+    background: var(--mint);
+    color: var(--brand);
+  }
+  .btn-flame,
+  .btn-flame:hover:not(:disabled) {
+    background: var(--flame);
+    color: var(--brand);
+  }
+  .btn-sun {
+    background: var(--sun);
+    color: var(--brand);
+  }
+  .btn-pink {
+    background: var(--pink);
+    color: var(--brand);
+  }
+  .btn-navy,
+  .btn-navy:hover:not(:disabled) {
+    background: var(--brand);
+    color: #fff;
+  }
+  .btn-outline {
+    background: #fff;
+    color: var(--brand);
+  }
+  .btn-outline:hover:not(:disabled) {
+    background: var(--sun-soft);
+    color: var(--brand);
+  }
+  .btn-outline-light {
+    border-color: #fff;
+    background: transparent;
+    color: #fff;
+  }
+  .btn-outline-light:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  /* Nút bật/tắt (công cụ luyện tập): pill trắng viền mực, bật lên thì vàng nắng */
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 2px solid var(--brand);
+    border-radius: 9999px;
+    background: #fff;
+    color: var(--brand);
+    padding: 0.4rem 0.9rem;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    line-height: 1.25rem;
+    box-shadow: 3px 3px 0 var(--pop);
+    transition:
+      transform 160ms var(--ease-out-expo),
+      box-shadow 160ms var(--ease-out-expo),
+      background-color 200ms;
+  }
+  .toggle:hover:not(:disabled) {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--pop);
+  }
+  .toggle:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 0 0 0 var(--pop);
+  }
+  .toggle.toggle-on {
+    background: var(--sun);
+  }
+
+  /* Nhãn nhỏ trên tiêu đề = sticker vàng nghiêng */
+  .kicker,
+  .kicker-on-dark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: fit-content;
+    border: 2px solid var(--brand);
+    border-radius: 9999px;
+    background: var(--sun);
+    color: var(--brand);
+    padding: 0.25rem 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    rotate: -2deg;
+    box-shadow: 2px 2px 0 var(--brand);
+  }
+  .kicker::before {
+    background: var(--flame);
+    box-shadow: none;
+    border: 1.5px solid var(--brand);
+    width: 0.55rem;
+    height: 0.55rem;
+  }
+  .kicker-flame {
+    background: var(--pink);
+    color: var(--brand);
+  }
+  .kicker-flame::before {
+    background: var(--sun);
+  }
+
+  /* Icon: ô vuông bo, viền mực + bóng cứng; nhiều màu */
+  .icon-circle,
+  .icon-circle.icon-flame {
+    border: 2px solid var(--brand);
+    box-shadow: 3px 3px 0 var(--brand);
+  }
+  .icon-circle.icon-pink {
+    background: var(--pink);
+  }
+  .icon-circle.icon-sun {
+    background: var(--sun);
+  }
+  .icon-circle.icon-grape {
+    background: var(--grape);
+    color: #fff;
+  }
+
+  /* Chữ nhấn trên nền TỐI: gradient vàng -> hồng -> mint */
+  .text-aurora {
+    background-image: linear-gradient(100deg, #ffd23f 0%, #ff8fc4 45%, #7cf5dd 100%);
+  }
+  /* Chữ nhấn trên nền SÁNG: tím nho + vệt bút dạ quang vàng */
+  .text-aurora-ink {
+    color: var(--grape-ink);
+    background-image: linear-gradient(transparent 56%, rgba(255, 210, 63, 0.85) 56%, rgba(255, 210, 63, 0.85) 92%, transparent 92%);
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: 0 0.12em;
+  }
+  .text-flame {
+    background-image: linear-gradient(100deg, #ff7a1a 0%, #ff6fae 100%);
+  }
+
+  /* Sticker nhỏ dán chéo (dùng trang trí tiêu đề) */
+  .sticker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 2px solid var(--brand);
+    border-radius: 9999px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: var(--brand);
+    box-shadow: 3px 3px 0 var(--brand);
+    white-space: nowrap;
+  }
+}
+
+.lift:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--pop);
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-pill,
+  .toggle {
+    transition: none;
+  }
+}
+
+/* Con trỏ tay cho MỌI phần tử bấm được (Tailwind v4 mặc định để nút là con trỏ thường).
+   Đặt trong @layer base nên class tiện ích (cursor-grab, cursor-not-allowed...) của từng chỗ vẫn ghi đè được. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  [role="switch"],
+  [role="menuitem"],
+  [role="option"],
+  a[href],
+  summary,
+  label[for],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  input[type="file"]:not(:disabled),
+  input[type="color"]:not(:disabled),
+  input[type="submit"]:not(:disabled),
+  input[type="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"],
+  select:disabled,
+  input:disabled {
+    cursor: not-allowed;
+  }
+}
+
+/* ===== Hero trang chủ: hiệu ứng xuất hiện bằng CSS =====
+   Chạy ngay từ khung hình đầu tiên, KHÔNG chờ JavaScript tải (trước đây dùng Motion nên trang tải lại trống vài giây,
+   còn dấu hỏi của chữ "Ủ" thò khỏi khung cắt). fill-mode "both": giữ trạng thái đầu trong lúc trễ, giữ trạng thái cuối
+   sau khi xong. */
+.hero-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0.3em 0.02em 0.16em;
+  margin: -0.3em -0.02em -0.16em;
+}
+.hero-word {
+  display: inline-block;
+  animation: hero-rise 0.9s var(--ease-out-expo) both;
+}
+.hero-in {
+  animation: hero-fade-up 0.8s var(--ease-out-expo) both;
+}
+.hero-pop {
+  animation: hero-pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes hero-rise {
+  from { opacity: 0; transform: translate3d(0, 115%, 0) rotate(4deg); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes hero-pop {
+  from { opacity: 0; transform: scale(0.6) rotate(-12deg); }
+  to { opacity: 1; transform: rotate(-3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-word,
+  .hero-in {
+    animation: none;
+  }
+  .hero-pop {
+    animation: none;
+    transform: rotate(-3deg);
+  }
+}
