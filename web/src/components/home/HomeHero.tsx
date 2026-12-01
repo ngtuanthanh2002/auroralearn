@@ -4,13 +4,14 @@ import { ArrowRight, Camera, Keyboard, Mic, MousePointerClick, Piano } from "luc
 import Link from "next/link";
 import { useRef } from "react";
 import { FloatingInstruments } from "@/components/genz/FloatingInstruments";
-import { Magnetic, Marquee } from "@/components/genz/motion";
+import { Magnetic } from "@/components/genz/motion";
 import { useOffscreenPause } from "@/components/genz/useOffscreenPause";
 import { roundFont } from "./heroFont";
 
 /**
  * Hero trang chủ theo phong cách GenZ (2026-11-29, giống trang /co-ban mẫu): nền aurora navy, nhạc cụ bay lơ lửng KÉO
- * THẢ được (user rất thích), tiêu đề trộn chữ đậm + chữ nghiêng có chân, hai dải băng chữ chạy (mint + cam).
+ * THẢ được (user rất thích), tiêu đề trộn chữ đậm + chữ nghiêng có chân. Hai dải băng chữ chạy chéo (mint + cam) đã bỏ
+ * theo yêu cầu user 2026-12-01.
  * Nội dung giữ đúng dữ kiện của bản cũ: Aurora nghe micro, nhận MIDI, nhìn tay qua camera rồi chấm theo bản nhạc.
  *
  * Hiệu năng: đốm sáng là gradient tĩnh (không blur), nhạc cụ nhấp nhô bằng CSS, mọi animation lặp tạm dừng khi hero
@@ -23,9 +24,6 @@ const INPUTS = [
   { icon: Mic, label: "Micro" },
   { icon: Camera, label: "Camera" },
 ];
-
-const TAPE_A = ["Không cần năng khiếu", "Chấm từng nốt", "Piano · Đàn tranh · Đàn nguyệt", "Học bài bạn mê", "0 áp lực"];
-const TAPE_B = ["Nốt rơi theo phách", "Camera soi ngón", "3 bản phối dễ · vừa · khó", "Đàn MIDI cắm là chạy", "Chạy ngay trên trình duyệt"];
 
 const STATS: Array<[string, string, string]> = [
   ["5", "cách nhập nốt", "Chuột, bàn phím, MIDI, micro, camera"],
@@ -52,7 +50,7 @@ export function HomeHero() {
       <FloatingInstruments containerRef={ref} />
 
       {/* Khối chữ đứng yên khi cuộn; pointer-events-none để ngón tay/chuột chạm xuyên tới đồ chơi, phần bấm được bật lại */}
-      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 pb-56 pt-24 text-center sm:pb-40 lg:pb-36 lg:pt-20 [&_a]:pointer-events-auto">
+      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 pb-20 pt-24 text-center sm:pb-24 lg:pt-20 [&_a]:pointer-events-auto">
         <p className="hero-in chip-dark" style={{ animationDelay: "0s" }}>
           <span className="relative flex size-2">
             <span className="absolute inline-flex size-full animate-ping-soft rounded-full bg-mint" />
@@ -133,18 +131,8 @@ export function HomeHero() {
         </dl>
       </div>
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-[7.5rem] z-10 mx-auto hidden max-w-7xl justify-end px-6 sm:flex">
+      <div className="pointer-events-none absolute inset-x-0 bottom-8 z-10 mx-auto hidden max-w-7xl justify-end px-6 sm:flex">
         <p className="font-serif text-base italic text-white/60">psst… kéo thử mấy món đồ chơi này đi ↗</p>
-      </div>
-
-      {/* Hai dải băng chéo: mint + cam */}
-      <div className="absolute inset-x-0 bottom-0 z-30 h-28 sm:h-32">
-        <div className="absolute -left-[5%] -right-[5%] bottom-9 rotate-[2deg] bg-flame py-2.5 text-brand shadow-[0_10px_30px_-10px_rgba(0,0,0,0.6)] sm:bottom-11">
-          <Marquee items={TAPE_B} reverse itemClassName="font-display text-sm font-extrabold uppercase tracking-wider sm:text-base" />
-        </div>
-        <div className="absolute -left-[5%] -right-[5%] bottom-6 -rotate-[2.5deg] bg-mint py-3 text-brand shadow-[0_14px_40px_-12px_rgba(23,224,188,0.7)] sm:bottom-8">
-          <Marquee items={TAPE_A} itemClassName="font-display text-base font-extrabold uppercase tracking-wide sm:text-lg" separator="✺" />
-        </div>
       </div>
     </section>
   );

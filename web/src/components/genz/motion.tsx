@@ -103,7 +103,8 @@ export function Marquee({
         {row}
         {row}
       </div>
-      <span className="sr-only">{items.join(", ")}</span>
+      {/* Bỏ câu trùng: dải chữ có thể lặp một câu nhiều lần cho đủ dài, trình đọc màn hình chỉ cần đọc một lần. */}
+      <span className="sr-only">{[...new Set(items)].join(", ")}</span>
     </div>
   );
 }

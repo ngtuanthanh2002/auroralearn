@@ -64,8 +64,9 @@ export function AppFooter() {
 
       {/* Dải chữ chạy */}
       <div className="border-b border-white/10 bg-white/[0.03] py-4">
+        {/* Chỉ hai câu tiếng Anh (user 2026-12-01). Lặp cặp câu 4 lần để một vòng dài hơn màn rộng nhất, chạy không hở. */}
         <Marquee
-          items={["Learn the Beat, Feel the Heat", "Đàn thôi, ngại gì", "Mỗi ngày 15 phút", "Sai là chuyện nhỏ", "Bỏ cuộc mới là chuyện lớn", "Your song, your vibe"]}
+          items={Array.from({ length: 4 }, () => ["Learn the Beat, Feel the Heat", "Your song, your vibe"]).flat()}
           itemClassName="font-display text-xl font-extrabold uppercase tracking-tight text-white/80 md:text-2xl"
           separator={<span className="text-flame">✦</span>}
         />
