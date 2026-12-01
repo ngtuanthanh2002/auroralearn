@@ -226,21 +226,21 @@ export default function Home() {
   return (
     <>
       <AppHeader overlay />
-      <main className="flex-1">
+      <main className="flex-1" data-snap-page>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()).replace(/</g, "\\u003c") }} />
         <HomeHero />
 
         {/* Bàn phím chơi thử: đặc trưng sản phẩm */}
-        <section id="thu-ngay" className="relative scroll-mt-20 overflow-hidden border-b-2 border-brand bg-grape-soft">
+        <section id="thu-ngay" className="relative overflow-hidden border-b-2 border-brand bg-grape-soft">
           <div aria-hidden className="absolute -left-16 top-16 size-40 rounded-full border-2 border-brand bg-sun" />
           <div aria-hidden className="absolute -right-10 bottom-20 hidden h-16 w-48 rotate-[-12deg] rounded-full border-2 border-brand bg-pink md:block" />
-          <div className="relative mx-auto max-w-7xl px-5 py-24 md:py-32">
+          <div className="relative mx-auto max-w-7xl px-5 py-24 md:py-32 lg:py-12">
             <SectionTitle
               kicker="Thử ngay"
               title="Gõ thử"
               accent="vài phím"
               after="đi nè"
-              sub="Bấm chuột, chạm màn hình hoặc gõ bàn phím máy tính: phím trắng là hàng chữ Q W E R..., phím đen là hàng số (chữ in sẵn trên từng phím). Bật loa lên để nghe tiếng dương cầm thật."
+              sub="Bấm chuột, chạm màn hình hoặc gõ bàn phím máy tính: phím trắng là hàng chữ Q W E R..., phím đen là hàng số (chữ in sẵn trên từng phím). Bật loa để nghe mẫu âm dương cầm."
             />
             <div data-reveal="zoom-in" className="card relative mt-12 px-4 pb-6 pt-4 md:px-8">
               <div aria-hidden className="pointer-events-none absolute -right-6 -top-10 hidden w-20 rotate-12 lg:block">
@@ -260,21 +260,24 @@ export default function Home() {
         </section>
 
         {/* Lưới tính năng dạng thẻ (bento) */}
-        <section className="mx-auto max-w-7xl px-5 py-24 md:py-32">
-          <SectionTitle kicker="Aurora làm được gì" title="Sáu việc Aurora làm thay" accent="một người kèm" />
-          <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="mx-auto max-w-7xl px-5 py-24 md:py-32 lg:py-12">
+          <SectionTitle kicker="Aurora làm được gì" title="6 tính năng Aurora giúp bạn" accent="“nâng trình”" />
+          {/* Màn lớn: biểu tượng đứng cạnh tiêu đề thẻ để cả khối vừa một màn hình khi cuộn theo khối */}
+          <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3">
             {CAPABILITIES.map((c, i) => (
               <li
                 key={c.title}
-                className={`card lift group relative overflow-hidden p-7 ${["bg-white", "bg-sun-soft", "bg-white", "bg-pink-soft", "bg-white", "bg-mint-soft"][i % 6]} ${i % 2 ? "md:rotate-[0.6deg]" : "md:rotate-[-0.6deg]"}`}
+                className={`card lift group relative overflow-hidden p-7 lg:p-6 ${["bg-white", "bg-sun-soft", "bg-white", "bg-pink-soft", "bg-white", "bg-mint-soft"][i % 6]} ${i % 2 ? "md:rotate-[0.6deg]" : "md:rotate-[-0.6deg]"}`}
                 data-reveal="fade-up"
                 data-reveal-delay={String(100 + (i % 3) * 100)}
               >
-                <span className={`icon-circle relative ${["", "icon-flame", "icon-pink", "icon-sun", "icon-grape", ""][i % 6]}`}>
-                  <c.icon className="size-6" aria-hidden />
-                </span>
-                <h3 className="relative mt-6 font-display text-xl font-bold leading-snug text-ink">{c.title}</h3>
-                <p className="relative mt-3 text-sm leading-[1.75] text-ink-muted">{c.body}</p>
+                <div className="relative lg:flex lg:items-center lg:gap-4">
+                  <span className={`icon-circle relative shrink-0 ${["", "icon-flame", "icon-pink", "icon-sun", "icon-grape", ""][i % 6]}`}>
+                    <c.icon className="size-6" aria-hidden />
+                  </span>
+                  <h3 className="mt-6 font-display text-xl font-bold leading-snug text-ink lg:mt-0">{c.title}</h3>
+                </div>
+                <p className="relative mt-3 text-sm leading-[1.75] text-ink-muted lg:mt-4">{c.body}</p>
               </li>
             ))}
           </ul>
@@ -287,7 +290,7 @@ export default function Home() {
             <div className="blob -bottom-48 -right-32 size-[36rem] [--blob:rgba(255,122,26,0.16)]" />
             <div className="bg-grid-dark absolute inset-0 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
           </div>
-          <div className="mx-auto grid max-w-7xl gap-x-14 gap-y-10 px-5 py-24 md:py-32 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+          <div className="mx-auto grid max-w-7xl gap-x-14 gap-y-10 px-5 py-24 md:py-32 lg:py-12 lg:grid-cols-[1.15fr_1fr] lg:items-center">
             <div>
               <SectionTitle
                 dark
@@ -333,16 +336,16 @@ export default function Home() {
         {/* Tab nhạc cụ */}
         <section className="relative overflow-hidden border-y-2 border-brand bg-sun-soft">
           <div aria-hidden className="bg-grid-light absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-          <div className="relative mx-auto max-w-7xl px-5 py-24 md:py-32">
+          <div className="relative mx-auto max-w-7xl px-5 py-24 md:py-32 lg:py-12">
             <SectionTitle kicker="Nhạc cụ và cách chơi" title="Chọn nhạc cụ," accent="xem Aurora dạy" flame />
-            <div className="mt-12" data-reveal="fade-up" data-reveal-delay="200">
+            <div className="mt-12 lg:mt-8" data-reveal="fade-up" data-reveal-delay="200">
               <InstrumentTabs tabs={INSTRUMENT_TABS} />
             </div>
           </div>
         </section>
 
-        {/* Quy trình 3 bước */}
-        <section className="relative isolate overflow-hidden bg-flame text-brand">
+        {/* Quy trình 3 bước. Nền mint nhạt (user 2026-12-01: nền cam đặc "hơi nổi, chưa đồng bộ với web"). */}
+        <section className="relative isolate overflow-hidden bg-mint-soft text-brand">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
             <div className="absolute -right-16 -top-20 size-64 rounded-full border-2 border-brand bg-sun" />
             <div className="absolute -bottom-10 left-[20%] h-20 w-56 rotate-[10deg] rounded-full border-2 border-brand bg-pink" />
@@ -352,9 +355,9 @@ export default function Home() {
               <BeamedNotes className="h-auto w-full" />
             </div>
           </div>
-          <div className="mx-auto max-w-7xl px-5 py-24 md:py-32">
+          <div className="mx-auto max-w-7xl px-5 py-24 md:py-32 lg:py-12">
             <SectionTitle kicker="Quy trình" title="Một buổi tập" accent="diễn ra thế nào" />
-            <ol className="mt-16 grid gap-6 md:grid-cols-3">
+            <ol className="mt-16 grid gap-6 md:grid-cols-3 lg:mt-10">
               {STEPS.map((s, i) => (
                 <li
                   key={s.n}
@@ -372,12 +375,12 @@ export default function Home() {
         </section>
 
         {/* Câu hỏi thường gặp */}
-        <section className="mx-auto max-w-7xl px-5 py-24 md:py-32">
+        <section className="mx-auto max-w-7xl px-5 py-24 md:py-32 lg:py-12">
           <SectionTitle kicker="Câu hỏi thường gặp" title="Những câu" accent="hay được hỏi" />
-          <div className="mt-12">
+          <div className="mt-12 lg:mt-8">
             <Faq items={FAQ} />
           </div>
-          <p className="mt-10 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-sm text-ink-muted">
+          <p className="mt-10 flex flex-wrap items-center justify-center lg:mt-6 gap-x-2 gap-y-1 text-center text-sm text-ink-muted">
             <Sparkle className="size-4 text-flame" />
             Chưa thấy câu trả lời? Bấm linh vật ở góc màn hình để hỏi trợ lý, hoặc
             <Link href="/play" className="font-bold text-brand underline-offset-2 hover:underline">

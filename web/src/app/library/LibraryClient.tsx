@@ -139,8 +139,8 @@ export default function LibraryClient() {
   return (
     <>
       <PageHero width="5xl"
-        title="Thư viện bài"
-        subtitle="Chọn bài để học với piano ảo, đàn thật hoặc camera. Bài mẫu dùng được ngay, bài bạn thêm nằm riêng trong tài khoản. Sao là kết quả tốt nhất của bạn với từng bài."
+        title="Thư viện bài hát"
+        subtitle="Khám phá những giai điệu thú vị, chọn một bài hát có sẵn và bắt đầu chinh phục từng nốt nhạc! Lưu lại thành tích tốt nhất và xem mình tiến bộ qua mỗi lần luyện tập nhé!"
         actions={
           <Link href="/upload" className="btn-pill btn-mint">
             Thêm bài hát

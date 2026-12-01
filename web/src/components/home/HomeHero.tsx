@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { FloatingInstruments } from "@/components/genz/FloatingInstruments";
 import { Magnetic, Marquee } from "@/components/genz/motion";
 import { useOffscreenPause } from "@/components/genz/useOffscreenPause";
+import { roundFont } from "./heroFont";
 
 /**
  * Hero trang chủ theo phong cách GenZ (2026-11-29, giống trang /co-ban mẫu): nền aurora navy, nhạc cụ bay lơ lửng KÉO
@@ -51,7 +52,7 @@ export function HomeHero() {
       <FloatingInstruments containerRef={ref} />
 
       {/* Khối chữ đứng yên khi cuộn; pointer-events-none để ngón tay/chuột chạm xuyên tới đồ chơi, phần bấm được bật lại */}
-      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 pb-56 pt-24 text-center sm:pb-40 [&_a]:pointer-events-auto">
+      <div className="pointer-events-none relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 pb-56 pt-24 text-center sm:pb-40 lg:pb-36 lg:pt-20 [&_a]:pointer-events-auto">
         <p className="hero-in chip-dark" style={{ animationDelay: "0s" }}>
           <span className="relative flex size-2">
             <span className="absolute inline-flex size-full animate-ping-soft rounded-full bg-mint" />
@@ -60,29 +61,37 @@ export function HomeHero() {
           Học nhạc cụ bằng camera &amp; AI
         </p>
 
-        <h1 className="mt-8 select-none font-display">
+        <h1 className="mt-8 select-none font-display lg:mt-5">
           <span className="block text-[clamp(1.15rem,2.3vw,1.75rem)] font-semibold tracking-[0.01em] text-white/85">
             <span className="hero-mask"><span className="hero-word" style={{ animationDelay: "0.10s" }}>Học</span></span>{" "}<span className="hero-mask"><span className="hero-word" style={{ animationDelay: "0.16s" }}>piano</span></span>{" "}<span className="hero-mask"><span className="hero-word" style={{ animationDelay: "0.22s" }}>theo</span></span>
           </span>
           <span className="relative z-10 mb-4 mt-1 block sm:mb-5">
             <span
-              className="hero-pop text-aurora inline-block px-[0.12em] font-serif text-[clamp(4.2rem,11vw,8.75rem)] font-semibold italic leading-[1.02]"
+              className="hero-pop text-aurora inline-block px-[0.12em] font-serif text-[clamp(4.2rem,11vw,8.75rem)] font-semibold hero-fit-vibe italic leading-[1.02]"
               style={{ animationDelay: "0.3s" }}
             >
               vibe
             </span>
           </span>
-          <span className="block text-[clamp(3.3rem,10.5vw,8.6rem)] font-extrabold uppercase leading-[1.05] tracking-[-0.045em]">
+          <span className={`${roundFont.className} block text-[clamp(3.3rem,10.5vw,8.6rem)] font-extrabold uppercase hero-fit-big leading-[1.05] tracking-[-0.01em]`}>
             <span className="hero-mask"><span className="hero-word" style={{ animationDelay: "0.45s" }}>của</span></span>{" "}<span className="hero-mask"><span className="hero-word" style={{ animationDelay: "0.54s" }}>bạn</span></span>
           </span>
         </h1>
 
-        <p className="hero-in mt-8 max-w-2xl text-base leading-[1.8] text-white/75 md:text-lg" style={{ animationDelay: "0.65s" }}>
-          Aurora nghe tiếng đàn qua micro, nhận nốt từ đàn MIDI và nhìn bàn tay qua camera, rồi soi với bản nhạc để chỉ ra chỗ
-          sai ngay lúc bạn đang tập.
+        {/* Slogan thương hiệu (user 2026-11-30). Nửa sau màu cam cho chữ "Heat". */}
+        <p
+          className="hero-in mt-6 font-display text-sm lg:mt-4 font-extrabold uppercase tracking-[0.22em] text-white/90 sm:text-base"
+          style={{ animationDelay: "0.6s" }}
+        >
+          Learn the Beat, <span className="text-flame">Feel the Heat</span>
         </p>
 
-        <ul aria-label="Cách nhập nốt" className="mt-7 flex flex-wrap items-center justify-center gap-2">
+        <p className="hero-in mt-5 max-w-2xl text-base lg:mt-3 lg:max-w-3xl leading-[1.8] text-white/75 md:text-lg" style={{ animationDelay: "0.65s" }}>
+          Aurora lắng nghe từng nốt, soi từng ngón tay và chỉ ra chỗ sai ngay lúc bạn đang tập. Cùng Aurora khám phá giai
+          điệu, học nhạc thật chill!
+        </p>
+
+        <ul aria-label="Cách nhập nốt" className="mt-7 flex flex-wrap items-center justify-center gap-2 lg:mt-5 hero-hide-short">
           {INPUTS.map(({ icon: Icon, label }, i) => (
             <li key={label} className="hero-in chip-dark px-3 py-1.5 text-xs font-medium" style={{ animationDelay: `${0.8 + i * 0.06}s` }}>
               <Icon className="size-3.5 text-mint" aria-hidden />
@@ -91,7 +100,7 @@ export function HomeHero() {
           ))}
         </ul>
 
-        <div className="hero-in mt-10 flex flex-wrap items-center justify-center gap-4" style={{ animationDelay: "0.95s" }}>
+        <div className="hero-in mt-10 flex flex-wrap items-center justify-center gap-4 lg:mt-7" style={{ animationDelay: "0.95s" }}>
           <Magnetic>
             <Link href="/library" className="btn-pill btn-mint group px-7 py-3.5 text-base">
               Bắt đầu luyện tập
@@ -106,7 +115,7 @@ export function HomeHero() {
         </div>
 
         <dl
-          className="hero-in mt-14 grid w-full max-w-2xl grid-cols-3 gap-3 border-t border-white/12 pt-7 text-left sm:gap-6"
+          className="hero-in mt-14 grid w-full max-w-2xl grid-cols-3 gap-3 border-t border-white/12 pt-7 text-left sm:gap-6 lg:mt-6 lg:pt-5 hero-hide-shorter"
           style={{ animationDelay: "1.1s" }}
         >
           {STATS.map(([n, k, v]) => (

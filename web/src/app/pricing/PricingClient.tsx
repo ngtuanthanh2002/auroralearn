@@ -93,7 +93,7 @@ export default function PricingClient() {
   return (
     <>
     <PageHero
-      title="Chọn gói phù hợp với cách bạn học"
+      title="Chọn gói phù hợp"
       subtitle="Free để làm quen với bài có sẵn trong thư viện. Premium và Pay-per-song để phân tích bài hát của bạn bằng AI. Mọi con số giới hạn ghi ngay dưới từng gói."
     />
     <div className="mx-auto w-full max-w-7xl px-5 py-10">

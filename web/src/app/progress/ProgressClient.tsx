@@ -149,7 +149,7 @@ export default function ProgressClient() {
   );
 
   if (!user) {
-    return <SignInRequired title="Tiến độ của bạn" subtitle="Điểm mạnh, điểm yếu và gợi ý bài tập tính từ các buổi tập đã lưu." reason="Đăng nhập để hệ thống lưu buổi tập, ghi nhớ điểm mạnh điểm yếu và gợi ý bài mỗi ngày." next="/progress" />;
+    return <SignInRequired title="Tiến độ của bạn" subtitle={PAGE_HERO.progress.subtitle} reason="Đăng nhập để hệ thống lưu buổi tập, ghi nhớ điểm mạnh điểm yếu và gợi ý bài mỗi ngày." next="/progress" />;
   }
   if (error) return <p className="mx-auto max-w-xl px-5 py-20 text-center text-rose-700">Không tải được tiến độ: {error}</p>;
   if (!profile) return <PageLoading {...PAGE_HERO.progress} />;

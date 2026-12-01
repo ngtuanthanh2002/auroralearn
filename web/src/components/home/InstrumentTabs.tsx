@@ -52,14 +52,14 @@ export function InstrumentTabs({ tabs }: { tabs: InstrumentTab[] }) {
         role="tabpanel"
         id={`${baseId}-panel-${tab.id}`}
         aria-labelledby={`${baseId}-tab-${tab.id}`}
-        className="tab-fade card mt-10 p-6 sm:p-8 md:p-12"
+        className="tab-fade card mt-10 p-6 sm:p-8 md:p-12 lg:mt-6 lg:p-9"
       >
         {/* Tiêu đề trên cả thẻ thay vì trong cột chữ: cột chỉ rộng khoảng 555 px nên tiêu đề dài bị xuống dòng */}
-        <h3 className="font-display text-2xl font-extrabold leading-snug tracking-[-0.02em] text-ink md:text-[2rem]">{tab.title}</h3>
-        <div className="mt-8 grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        <h3 className="font-display text-2xl font-extrabold leading-snug tracking-[-0.02em] text-ink md:text-[2rem] lg:text-[1.75rem]">{tab.title}</h3>
+        <div className="mt-8 grid items-center gap-10 lg:mt-5 lg:grid-cols-2 lg:gap-14">
         <div>
           <p className="leading-[1.8] text-ink-muted">{tab.body}</p>
-          <ul className="mt-6 space-y-3">
+          <ul className="mt-6 space-y-3 lg:mt-4 lg:space-y-2.5">
             {tab.points.map((p) => (
               <li key={p} className="flex items-start gap-2.5 text-sm text-ink">
                 <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-lg border-2 border-brand bg-mint text-brand">
@@ -69,7 +69,7 @@ export function InstrumentTabs({ tabs }: { tabs: InstrumentTab[] }) {
               </li>
             ))}
           </ul>
-          <Link href={tab.href} className="btn-pill btn-mint mt-8 px-6 py-3">
+          <Link href={tab.href} className="btn-pill btn-mint mt-8 px-6 py-3 lg:mt-6">
             {tab.cta}
             <ArrowRight className="size-4" aria-hidden />
           </Link>

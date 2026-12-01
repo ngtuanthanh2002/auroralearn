@@ -65,7 +65,7 @@ export function AppFooter() {
       {/* Dải chữ chạy */}
       <div className="border-b border-white/10 bg-white/[0.03] py-4">
         <Marquee
-          items={["Đàn thôi, ngại gì", "Mỗi ngày 15 phút", "Sai là chuyện nhỏ", "Bỏ cuộc mới là chuyện lớn", "Your song, your vibe"]}
+          items={["Learn the Beat, Feel the Heat", "Đàn thôi, ngại gì", "Mỗi ngày 15 phút", "Sai là chuyện nhỏ", "Bỏ cuộc mới là chuyện lớn", "Your song, your vibe"]}
           itemClassName="font-display text-xl font-extrabold uppercase tracking-tight text-white/80 md:text-2xl"
           separator={<span className="text-flame">✦</span>}
         />
@@ -86,7 +86,7 @@ export function AppFooter() {
               <ArrowUpRight className="size-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
             </Link>
           </div>
-          <div aria-hidden className="pointer-events-none absolute -top-6 right-[36%] hidden w-24 rotate-[10deg] opacity-90 lg:block">
+          <div aria-hidden className="pointer-events-none absolute top-3 right-[36%] hidden w-24 rotate-[10deg] opacity-90 lg:block">
             <div className="bob [--bob-dur:7s] [--bob-r:-6deg] [--bob-y:10px]">
               <Cassette className="h-auto w-full" />
             </div>

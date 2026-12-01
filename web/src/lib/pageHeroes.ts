@@ -12,7 +12,7 @@
 export const HERO_ACCENT: Record<string, string> = {
   "Học cơ bản": "cơ bản",
   "Chơi tự do": "tự do",
-  "Thư viện bài": "bài",
+  "Thư viện bài hát": "bài hát",
   "Thêm bài hát": "bài hát",
   "Tiến độ của bạn": "của bạn",
   "Lớp học của tôi": "của tôi",
@@ -21,7 +21,7 @@ export const HERO_ACCENT: Record<string, string> = {
   "Mini game": "game",
   "Quản trị": "trị",
   "Quản lý trung tâm": "trung tâm",
-  "Chọn gói phù hợp với cách bạn học": "cách bạn học",
+  "Chọn gói phù hợp": "phù hợp",
   "Điều khoản sử dụng": "sử dụng",
 };
 
@@ -37,7 +37,7 @@ export const PAGE_HERO = {
   trungTam: {
     title: "Dành cho trung tâm",
     subtitle:
-      "Gói Education cho trung tâm âm nhạc: giáo viên tạo lớp và giao bài, học sinh luyện ở nhà được chấm tự động, trung tâm nắm tiến độ từng bạn. Khách lẻ cứ lướt qua mục này nha.",
+      "Với gói Education, giáo viên dễ dàng tạo lớp, giao bài tập và theo dõi kết quả luyện tập của từng học viên. Học sinh chủ động luyện tập tại nhà với hệ thống chấm điểm tự động, giúp trung tâm quản lý tiến độ học tập hiệu quả hơn!",
   },
   classes: {
     title: "Lớp học của tôi",
@@ -71,7 +71,7 @@ export const PAGE_HERO = {
   },
   progress: {
     title: "Tiến độ của bạn",
-    subtitle: "Nhìn lại để thấy mình lên tay cỡ nào. Số liệu tính từ các buổi tập đã lưu; buổi gần đây có trọng số cao hơn (bán rã 14 ngày).",
+    subtitle: "Nhìn lại cột mốc đã đạt được, chinh phục thử thách mới và nhận lộ trình luyện tập cá nhân hóa dành riêng cho bạn.",
     width: "6xl",
   },
 } as const;

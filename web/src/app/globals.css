@@ -1087,3 +1087,55 @@ footer {
     transform: rotate(-3deg);
   }
 }
+
+/* Trang chủ cuộn theo từng khối như lướt slide dọc (user 2026-12-01: "mỗi trang nội dung khi lướt xuống nó sẽ khựng lại
+   và fit với đúng trang thông tin đó"). Dùng scroll-snap có sẵn của trình duyệt, không JS nên vẫn mượt.
+   - Chỉ bật khi màn đủ rộng và đủ cao (máy tính, iPad ngang). Điện thoại để cuộn tự do: mỗi khối ở đó cao gấp 2-3
+     màn hình, ép dừng theo khối thì vuốt bị giật và Safari iOS co giãn thanh địa chỉ làm khối nhảy.
+   - Khối cao hơn màn hình vẫn cuộn bên trong được (trình duyệt chỉ hút vào mép khối).
+   - `scroll-snap-stop: always`: vuốt mạnh cũng chỉ qua một khối, không trượt lố.
+   - Nằm trong @layer components để class Tailwind trên từng khối vẫn thắng. */
+@layer components {
+  @media (min-width: 1024px) and (min-height: 640px) {
+    html:has(main[data-snap-page]) {
+      scroll-snap-type: y mandatory;
+    }
+    main[data-snap-page] > section {
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    /* Con trực tiếp của khối flex dọc sẽ co theo nội dung; trả lại bề ngang đầy đủ (max-w + mx-auto vẫn canh giữa). */
+    main[data-snap-page] > section > :not(.absolute) {
+      width: 100%;
+    }
+    main[data-snap-page] ~ footer {
+      scroll-snap-align: end;
+    }
+  }
+}
+
+/* Hero trang chủ vừa một màn hình trên máy tính (đi cùng cuộn theo khối ở trên): chữ "vibe" và "CỦA BẠN" co theo cả
+   chiều cao màn hình; màn thấp ẩn hàng chip cách nhập nốt (≤ 960 px) rồi dải số liệu (≤ 860 px), hai ý này đã có ở các
+   khối bên dưới. Ngoài layer để thắng class cỡ chữ Tailwind. */
+@media (min-width: 1024px) {
+  .hero-fit-vibe {
+    font-size: min(11vw, 8.75rem, 12vh);
+  }
+  .hero-fit-big {
+    font-size: min(10.5vw, 8.6rem, 11vh);
+  }
+}
+@media (min-width: 1024px) and (max-height: 960px) {
+  .hero-hide-short {
+    display: none;
+  }
+}
+@media (min-width: 1024px) and (max-height: 860px) {
+  .hero-hide-shorter {
+    display: none;
+  }
+}
